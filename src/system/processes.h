@@ -39,6 +39,9 @@
     X(WIFI_WPS_PBC,      219, wifiWpsPbcLoop) \
     X(WIFI_CSI_RADAR,    220, wifiCsiRadarLoop) \
     X(WIFI_CSI_RADAR_SELECTED, 221, wifiCsiRadarSelectedLoop) \
+    X(LAN_SCANNER,          222, lanScannerLoop) \
+    X(LAN_SCANNER_SELECTED, 223, selectedLanScannerMenuLoop) \
+    X(LAN_SCANNER_INFO,     224, lanScannerInfoLoop) \
     \
     /* Bluetooth (300-399) */ \
     X(BLUETOOTH,    300, bluetoothMenuLoop) \

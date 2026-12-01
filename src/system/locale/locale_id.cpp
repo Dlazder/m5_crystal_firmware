@@ -27,6 +27,7 @@ const Locale LANG_ID = {
     .MENU_WIFI_CHANNEL_ANALYZER  = "analisis saluran",
     .MENU_WIFI_CSI_RADAR         = "radar CSI",
     .MENU_WIFI_WEB_SERVER       = "server web",
+    .MENU_LAN_SCANNER  = "pemindai LAN",
     .MENU_SETTINGS_WIFI_SSID      = "Wi-Fi SSID",
 
     // Bluetooth menu

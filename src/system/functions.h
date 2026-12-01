@@ -21,6 +21,9 @@
 // Wi-Fi functions
 #include "../functions/wifi/wifiApLoop.h"
 #include "../functions/wifi/wifiScanLoop.h"
+#include "../functions/wifi/lanScannerLoop.h"
+#include "../functions/wifi/selectedLanScannerMenuLoop.h"
+#include "../functions/wifi/lanScannerInfoLoop.h"
 #include "../functions/wifi/wifiDeauthLoop.h"
 #include "../functions/wifi/selectedWifiMenuLoop.h"
 #include "../functions/wifi/wifiInfoLoop.h"

@@ -27,6 +27,7 @@ const Locale LANG_TR = {
 	.MENU_WIFI_CHANNEL_ANALYZER  = "kanal analizörü",
 	.MENU_WIFI_CSI_RADAR         = "CSI radar",
 	.MENU_WIFI_WEB_SERVER        = "web sunucusu",
+	.MENU_LAN_SCANNER   = "LAN tarayici",
 	.MENU_SETTINGS_WIFI_SSID     = "Wi-Fi SSID",
 
 	// Bluetooth menu

@@ -27,6 +27,7 @@ const Locale LANG_UK = {
 	.MENU_WIFI_CHANNEL_ANALYZER  = "аналіз каналів",
 	.MENU_WIFI_CSI_RADAR         = "CSI радар",
 	.MENU_WIFI_WEB_SERVER       = "веб-сервер",
+	.MENU_LAN_SCANNER  = "сканер LAN",
 	.MENU_SETTINGS_WIFI_SSID      = "Wi-Fi SSID",
 
 	// Bluetooth menu
