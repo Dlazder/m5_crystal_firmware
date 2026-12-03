@@ -24,6 +24,8 @@
 #include "../functions/wifi/lanScannerLoop.h"
 #include "../functions/wifi/selectedLanScannerMenuLoop.h"
 #include "../functions/wifi/lanScannerInfoLoop.h"
+#include "../functions/wifi/lanScannerPortsLoop.h"
+#include "../functions/wifi/lanScannerPortInfoLoop.h"
 #include "../functions/wifi/wifiDeauthLoop.h"
 #include "../functions/wifi/selectedWifiMenuLoop.h"
 #include "../functions/wifi/wifiInfoLoop.h"

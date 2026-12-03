@@ -42,6 +42,8 @@
     X(LAN_SCANNER,          222, lanScannerLoop) \
     X(LAN_SCANNER_SELECTED, 223, selectedLanScannerMenuLoop) \
     X(LAN_SCANNER_INFO,     224, lanScannerInfoLoop) \
+    X(LAN_SCANNER_PORTS,    225, lanScannerPortsLoop) \
+    X(LAN_SCANNER_PORT_INFO, 226, lanScannerPortInfoLoop) \
     \
     /* Bluetooth (300-399) */ \
     X(BLUETOOTH,    300, bluetoothMenuLoop) \
