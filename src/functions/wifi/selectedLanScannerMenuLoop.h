@@ -5,6 +5,7 @@ void selectedLanScannerMenuLoop() {
 		{PID::LAN_SCANNER, L->MENU_BACK, Icons::back},
 		{PID::LAN_SCANNER_INFO, L->MENU_WIFI_INFO, Icons::info},
 		{PID::LAN_SCANNER_PORTS, L->MENU_LAN_PORTS, Icons::find},
+		{PID::LAN_SCANNER_PORT_SCAN, L->MENU_LAN_PORT_SCAN, Icons::find},
 	};
 	int selectedLanScannerMenuSize =
 		sizeof(selectedLanScannerMenu) / sizeof(selectedLanScannerMenu[0]);

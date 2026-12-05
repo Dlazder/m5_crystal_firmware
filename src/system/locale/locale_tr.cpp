@@ -29,6 +29,7 @@ const Locale LANG_TR = {
 	.MENU_WIFI_WEB_SERVER        = "web sunucusu",
 	.MENU_LAN_SCANNER   = "LAN tarayici",
 	.MENU_LAN_PORTS      = "portlar",
+	.MENU_LAN_PORT_SCAN  = "port tara",
 	.MENU_SETTINGS_WIFI_SSID     = "Wi-Fi SSID",
 
 	// Bluetooth menu
@@ -176,6 +177,8 @@ const Locale LANG_TR = {
 	.TXT_WIFI_SYNC_FAILED        = "Senkronizasyon başarısız",
 	.TXT_WIFI_TIME_SYNCED        = "Saat senkronlandı",
 	.TXT_WIFI_NOT_CONNECTED      = "Wi-Fi yok",
+	.TXT_PORT_OPEN               = "açık",
+	.TXT_PORT_CLOSED             = "kapalı",
 	.TXT_WIFI_BF_LOADED          = "Yüklendi: %d",
 	.TXT_WIFI_BF_DONE            = "Denendi: %d",
 	.TXT_WIFI_BF_ALL_NETS        = "Ağlar: %d",

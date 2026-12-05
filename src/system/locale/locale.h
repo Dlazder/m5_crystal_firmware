@@ -29,6 +29,7 @@ struct Locale {
 	const char* MENU_WIFI_WEB_SERVER;
 	const char* MENU_LAN_SCANNER;
 	const char* MENU_LAN_PORTS;
+	const char* MENU_LAN_PORT_SCAN;
 	const char* MENU_SETTINGS_WIFI_SSID;
 
 	// Bluetooth menu
@@ -177,6 +178,8 @@ struct Locale {
 	const char* TXT_WIFI_SYNC_FAILED;
 	const char* TXT_WIFI_TIME_SYNCED;
 	const char* TXT_WIFI_NOT_CONNECTED;
+	const char* TXT_PORT_OPEN;
+	const char* TXT_PORT_CLOSED;
 	const char* TXT_WIFI_BF_LOADED;      // printf format: "Loaded: %d"
 	const char* TXT_WIFI_BF_DONE;        // printf format: "Tried: %d"
 	const char* TXT_WIFI_BF_ALL_NETS;    // printf format: "Nets: %d"

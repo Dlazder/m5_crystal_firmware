@@ -29,6 +29,7 @@ const Locale LANG_RU = {
 	.MENU_WIFI_WEB_SERVER       = "веб-сервер",
 	.MENU_LAN_SCANNER  = "сканер LAN",
 	.MENU_LAN_PORTS      = "порты",
+	.MENU_LAN_PORT_SCAN  = "сканировать порт",
 	.MENU_SETTINGS_WIFI_SSID      = "Wi-Fi SSID",
 
 	// Bluetooth menu
@@ -176,6 +177,8 @@ const Locale LANG_RU = {
 	.TXT_WIFI_SYNC_FAILED        = "Ошибка синхронизации",
 	.TXT_WIFI_TIME_SYNCED        = "Время синхронизировано",
 	.TXT_WIFI_NOT_CONNECTED      = "Нет Wi-Fi",
+	.TXT_PORT_OPEN               = "открыт",
+	.TXT_PORT_CLOSED             = "закрыт",
 	.TXT_WIFI_BF_LOADED          = "Загружено: %d",
 	.TXT_WIFI_BF_DONE            = "Проверено: %d",
 	.TXT_WIFI_BF_ALL_NETS        = "Сетей: %d",

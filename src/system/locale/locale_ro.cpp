@@ -29,6 +29,7 @@ const Locale LANG_RO = {
 	.MENU_WIFI_WEB_SERVER        = "server web",
 	.MENU_LAN_SCANNER   = "scaner LAN",
 	.MENU_LAN_PORTS      = "porturi",
+	.MENU_LAN_PORT_SCAN  = "scanează port",
 	.MENU_SETTINGS_WIFI_SSID     = "Wi-Fi SSID",
 
 	// Bluetooth menu
@@ -176,6 +177,8 @@ const Locale LANG_RO = {
 	.TXT_WIFI_SYNC_FAILED        = "Sincronizare eșuată",
 	.TXT_WIFI_TIME_SYNCED        = "Oră sincronizată",
 	.TXT_WIFI_NOT_CONNECTED      = "Fără Wi-Fi",
+	.TXT_PORT_OPEN               = "deschis",
+	.TXT_PORT_CLOSED             = "închis",
 	.TXT_WIFI_BF_LOADED          = "Încărcat: %d",
 	.TXT_WIFI_BF_DONE            = "Încercat: %d",
 	.TXT_WIFI_BF_ALL_NETS        = "Rețele: %d",

@@ -29,6 +29,7 @@ const Locale LANG_PT = {
 	.MENU_WIFI_WEB_SERVER        = "servidor web",
 	.MENU_LAN_SCANNER   = "scanner LAN",
 	.MENU_LAN_PORTS      = "portas",
+	.MENU_LAN_PORT_SCAN  = "escanear porta",
 	.MENU_SETTINGS_WIFI_SSID     = "Wi-Fi SSID",
 
 	// Bluetooth menu
@@ -176,6 +177,8 @@ const Locale LANG_PT = {
 	.TXT_WIFI_SYNC_FAILED        = "Sinc. falhou",
 	.TXT_WIFI_TIME_SYNCED        = "Hora sincronizada",
 	.TXT_WIFI_NOT_CONNECTED      = "Sem Wi-Fi",
+	.TXT_PORT_OPEN               = "aberto",
+	.TXT_PORT_CLOSED             = "fechado",
 	.TXT_WIFI_BF_LOADED          = "Carregado: %d",
 	.TXT_WIFI_BF_DONE            = "Tentativas: %d",
 	.TXT_WIFI_BF_ALL_NETS        = "Redes: %d",

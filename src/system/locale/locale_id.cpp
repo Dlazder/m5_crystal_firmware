@@ -29,6 +29,7 @@ const Locale LANG_ID = {
     .MENU_WIFI_WEB_SERVER       = "server web",
     .MENU_LAN_SCANNER  = "pemindai LAN",
     .MENU_LAN_PORTS      = "port",
+    .MENU_LAN_PORT_SCAN  = "pindai port",
     .MENU_SETTINGS_WIFI_SSID      = "Wi-Fi SSID",
 
     // Bluetooth menu
@@ -176,6 +177,8 @@ const Locale LANG_ID = {
     .TXT_WIFI_SYNC_FAILED         = "Sync gagal",
     .TXT_WIFI_TIME_SYNCED         = "Waktu disinkronkan",
     .TXT_WIFI_NOT_CONNECTED       = "Tidak ada WiFi",
+    .TXT_PORT_OPEN                = "terbuka",
+    .TXT_PORT_CLOSED              = "tertutup",
     .TXT_WIFI_BF_LOADED           = "Dimuat: %d",
     .TXT_WIFI_BF_DONE             = "Dicoba: %d",
     .TXT_WIFI_BF_ALL_NETS         = "Jaringan: %d",
