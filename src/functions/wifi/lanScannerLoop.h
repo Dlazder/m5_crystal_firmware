@@ -17,6 +17,8 @@
 struct LanScannerDevice {
 	IPAddress ip;
 	String mac;
+	String name;
+	bool nameResolved = false;
 };
 
 LanScannerDevice lanScannerDevices[LAN_SCANNER_MAX_DEVICES];
@@ -78,6 +80,10 @@ static void _lanScannerAddDevice(uint32_t ip, const uint8_t* mac) {
 
 	lanScannerDevices[lanScannerDeviceCount].ip = ipAddr;
 	lanScannerDevices[lanScannerDeviceCount].mac = String(macStr);
+	// Slots are reused between scans, so drop any name resolved for a device
+	// that used to occupy this index.
+	lanScannerDevices[lanScannerDeviceCount].name = "";
+	lanScannerDevices[lanScannerDeviceCount].nameResolved = false;
 	lanScannerDeviceCount++;
 }
 
@@ -207,10 +213,15 @@ static void _lanScannerStart() {
 
 void lanScannerLoop() {
 	if (isSetup()) {
-		// Coming back from a device info menu: keep the results, just restore
+		// Coming back from any per-device menu: keep the results, just restore
 		// the cursor to the device that was opened.
+		bool fromDeviceMenu = previousProcess == PID::LAN_SCANNER_SELECTED ||
+			previousProcess == PID::LAN_SCANNER_INFO ||
+			previousProcess == PID::LAN_SCANNER_PORTS ||
+			previousProcess == PID::LAN_SCANNER_PORT_SCAN ||
+			previousProcess == PID::LAN_SCANNER_DEAUTH;
 		if (_lanScannerState == LAN_SCANNER_DONE && _lanScannerMenu != nullptr &&
-				previousProcess == PID::LAN_SCANNER_SELECTED) {
+				fromDeviceMenu) {
 			cursor = lanScannerSelectedIndex + 2;
 			if (cursor < 0 || cursor >= _lanScannerMenuSize) cursor = 0;
 			drawMenu(_lanScannerMenu, _lanScannerMenuSize);

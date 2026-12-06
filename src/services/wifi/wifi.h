@@ -77,6 +77,10 @@ void deauthSendRawFrame(const uint8_t* frame_buffer, int size);
 // Send a deauth frame spoofing the given BSSID on the given channel.
 void deauthSendFrame(const uint8_t* bssid, int chan);
 
+// Send a deauth frame aimed at one station: Addr1 = client, Addr2/Addr3 = BSSID.
+// The client must be associated with `bssid` on `chan`.
+void deauthSendFrameToClient(const uint8_t* bssid, const uint8_t* client, int chan);
+
 // Handshake session tracker
 
 // Feed one captured EAPOL-Key data frame; returns true when a full M1->M2->M3->M4
