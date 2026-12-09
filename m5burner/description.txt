@@ -1,5 +1,5 @@
 Multifunctional firmware for pentesting and everyday use.
-- Wi-Fi: scanner, deauth, WPA bruteforce, CSI radar, handshake capture, evil twin, evil portal, WPS PBC, web server, channel analyzer, weather, time sync, wifi info, wifi connect, password save
+- Wi-Fi: AP scanner, LAN scanner, deauth, netcut, WPA bruteforce, CSI radar, handshake capture, evil twin, evil portal, WPS PBC, web server, channel analyzer, weather, time sync, wifi info, wifi connect, password save
 - Bluetooth: BLE Scan, BAD BLE, sniffer, device finder, gyro mouse, gyro keyboard, presenter, phone camera shutter, mouse jiggler
 - IR: read and save signal, send signal, TV-B-Gone.
 - NFC: read and save cards, write 4-byte UID or sectors (PN-532 & RC522).
@@ -11,5 +11,5 @@ Multifunctional firmware for pentesting and everyday use.
 - 12 Languages: English, French, German, Portuguese, Turkish, Italian, Spanish, Indonesian, Russian, Ukrainian, Polish, Romanian.
 - Modules: PN532, RC522, CH9329, SD, IR reciever.
 
-Support my project with a star on GitHub
+Support my project with a star on GitHub.
 Contributing is welcome.

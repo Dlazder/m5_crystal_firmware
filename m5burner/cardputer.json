@@ -1,14 +1,11 @@
 {
-    "fields": {
-        "name": "Crystal firmware for CARDPUTER (ADV/v1.1)",
-        "description": "__DESCRIPTION__",
-        "category": "cardputer",
-        "author": "Dlazder",
-        "version": "__VERSION__",
-        "github": "https://github.com/Dlazder/m5_crystal_firmware"
-    },
-    "files": {
-        "firmware": "./crystal_firmware_cardputer-adv_v__VERSION__.bin",
-        "cover": "./images/m5-burner-previews/cardputer.png"
-    }
+    "firmwareName": "Crystal firmware for CARDPUTER (ADV/v1.1)",
+    "versionName": "__VERSION__",
+    "sourceUrl": "https://github.com/Dlazder/m5_crystal_firmware",
+    "categoryIds": ["CODEX_TOOLS", "SECURITY_RESEARCH", "NETWORK_COMMUNICATION"],
+    "deviceIds": ["CARDPUTER", "CARDPUTER_ADV"],
+    "visibility": "PUBLIC",
+    "versionDescription": "__DESCRIPTION__",
+    "binFile": "../crystal_firmware_cardputer-adv_v__VERSION__.bin",
+    "coverFile": "../images/m5-burner-previews/cardputer.png"
 }
