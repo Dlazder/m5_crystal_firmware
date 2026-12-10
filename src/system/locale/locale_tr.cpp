@@ -18,6 +18,7 @@ const Locale LANG_TR = {
 	.MENU_WIFI_WPA_BF            = "wpa bruteforce",
 	.MENU_WIFI_WPA_BF_ALL        = "wpa bf tüm ağlar",
 	.MENU_WIFI_DEAUTH_ALL        = "deauth tümü",
+	.MENU_WIFI_DEAUTH_DETECTOR   = "deauth dedektörü",
 	.MENU_WIFI_EVIL_PORTAL       = "kötü portal",
 	.MENU_WIFI_EVIL_TWIN         = "kötü ikiz",
 	.MENU_WIFI_HANDSHAKE         = "handshake yakala",

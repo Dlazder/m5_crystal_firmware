@@ -18,6 +18,7 @@ const Locale LANG_RO = {
 	.MENU_WIFI_WPA_BF            = "wpa bruteforce",
 	.MENU_WIFI_WPA_BF_ALL        = "wpa bf toate rețele",
 	.MENU_WIFI_DEAUTH_ALL        = "deauth toate",
+	.MENU_WIFI_DEAUTH_DETECTOR   = "detector deauth",
 	.MENU_WIFI_EVIL_PORTAL       = "portal malițios",
 	.MENU_WIFI_EVIL_TWIN         = "geamăn malițios",
 	.MENU_WIFI_HANDSHAKE         = "captură handshake",

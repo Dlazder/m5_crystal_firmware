@@ -1,5 +1,5 @@
 Multifunctional firmware for pentesting and everyday use.
-- Wi-Fi: AP scanner, LAN scanner, deauth, netcut, WPA bruteforce, CSI radar, handshake capture, evil twin, evil portal, WPS PBC, web server, channel analyzer, weather, time sync, wifi info, wifi connect, password save
+- Wi-Fi: AP scanner, LAN scanner, deauth, netcut, deauth detector, WPA bruteforce, CSI radar, handshake capture, evil twin, evil portal, WPS PBC, web server, channel analyzer, weather, time sync, wifi info, wifi connect, password save
 - Bluetooth: BLE Scan, BAD BLE, sniffer, device finder, gyro mouse, gyro keyboard, presenter, phone camera shutter, mouse jiggler
 - IR: read and save signal, send signal, TV-B-Gone.
 - NFC: read and save cards, write 4-byte UID or sectors (PN-532 & RC522).

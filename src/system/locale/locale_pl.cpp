@@ -18,6 +18,7 @@ const Locale LANG_PL = {
 	.MENU_WIFI_WPA_BF            = "wpa bruteforce",
 	.MENU_WIFI_WPA_BF_ALL        = "wpa bf wsz. sieci",
 	.MENU_WIFI_DEAUTH_ALL        = "deauth wszystkie",
+	.MENU_WIFI_DEAUTH_DETECTOR   = "detektor deauth",
 	.MENU_WIFI_EVIL_PORTAL       = "złośliwy portal",
 	.MENU_WIFI_EVIL_TWIN         = "złośliwy bliźniak",
 	.MENU_WIFI_HANDSHAKE         = "przechwyć handshake",

@@ -18,6 +18,7 @@ const Locale LANG_RU = {
 	.MENU_WIFI_WPA_BF            = "wpa брутфорс",
 	.MENU_WIFI_WPA_BF_ALL        = "wpa бф все сети",
 	.MENU_WIFI_DEAUTH_ALL        = "деаут все",
+	.MENU_WIFI_DEAUTH_DETECTOR   = "детектор деаут",
 	.MENU_WIFI_EVIL_PORTAL       = "evil portal",
 	.MENU_WIFI_EVIL_TWIN         = "evil twin",
 	.MENU_WIFI_HANDSHAKE         = "захват handshake",

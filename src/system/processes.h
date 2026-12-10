@@ -46,6 +46,7 @@
     X(LAN_SCANNER_PORT_INFO, 226, lanScannerPortInfoLoop) \
     X(LAN_SCANNER_PORT_SCAN, 227, lanScannerPortScanLoop) \
     X(LAN_SCANNER_DEAUTH,   228, lanScannerDeauthLoop) \
+    X(WIFI_DEAUTH_DETECTOR, 229, wifiDeauthDetectorLoop) \
     \
     /* Bluetooth (300-399) */ \
     X(BLUETOOTH,    300, bluetoothMenuLoop) \

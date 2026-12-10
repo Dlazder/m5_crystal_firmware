@@ -18,6 +18,7 @@ struct Locale {
 	const char* MENU_WIFI_WPA_BF;
 	const char* MENU_WIFI_WPA_BF_ALL;
 	const char* MENU_WIFI_DEAUTH_ALL;
+	const char* MENU_WIFI_DEAUTH_DETECTOR;
 	const char* MENU_WIFI_EVIL_PORTAL;
 	const char* MENU_WIFI_EVIL_TWIN;
 	const char* MENU_WIFI_HANDSHAKE;
