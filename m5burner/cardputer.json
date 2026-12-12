@@ -7,5 +7,5 @@
     "visibility": "PUBLIC",
     "versionDescription": "__DESCRIPTION__",
     "binFile": "../crystal_firmware_cardputer-adv_v__VERSION__.bin",
-    "coverFile": "../images/m5-burner-previews/cardputer.png"
+    "coverFile": "./m5-burner-previews/cardputer.gif"
 }

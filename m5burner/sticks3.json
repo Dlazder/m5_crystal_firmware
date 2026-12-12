@@ -7,5 +7,5 @@
     "visibility": "PUBLIC",
     "versionDescription": "__DESCRIPTION__",
     "binFile": "../crystal_firmware_m5sticks3_v__VERSION__.bin",
-    "coverFile": "../images/m5-burner-previews/sticks3.png"
+    "coverFile": "./m5-burner-previews/sticks3.gif"
 }
