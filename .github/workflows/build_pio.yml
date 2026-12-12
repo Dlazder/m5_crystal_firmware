@@ -123,6 +123,18 @@ jobs:
           VERSION=$(grep FIRMWARE_VERSION src/system/version.h | cut -d '"' -f 2)
           echo "VERSION=$VERSION" >> $GITHUB_ENV
 
+      - name: Get release notes from tag commit
+        run: |
+          # Same text that is published as the GitHub release body.
+          NOTES=$(git log -1 --format=%b "${{ github.ref_name }}")
+          if [ -z "$NOTES" ]; then
+            echo "Tag commit has no body; using fallback description"
+            NOTES="no version changes was provided"
+          else
+            echo "Using tag commit message as M5Burner version description"
+          fi
+          printf '%s\n' "$NOTES" > release_notes.txt
+
       - name: Download artifacts
         uses: actions/download-artifact@v8.0.1
         with:
@@ -142,4 +154,4 @@ jobs:
             exit 1
           fi
           chmod +x scripts/publish_m5burner.sh
-          bash scripts/publish_m5burner.sh ${{ env.VERSION }}
+          bash scripts/publish_m5burner.sh ${{ env.VERSION }} release_notes.txt

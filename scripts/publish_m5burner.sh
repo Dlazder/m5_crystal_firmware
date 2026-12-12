@@ -4,8 +4,17 @@ set -e
 
 VERSION="${1:?Usage: $0 <version>}"
 TEMPLATE_DIR="m5burner"
-DESCRIPTION_FILE="$TEMPLATE_DIR/description.txt"
-M5_BURNER_CLI_VERSION="${M5_BURNER_CLI_VERSION:-1.0.0}"
+DEFAULT_DESCRIPTION_FILE="$TEMPLATE_DIR/description.txt"
+DESCRIPTION_FILE="${2:-$DEFAULT_DESCRIPTION_FILE}"
+DESCRIPTION_FALLBACK="no version changes was provided"
+M5_BURNER_CLI_VERSION="${M5_BURNER_CLI_VERSION:-1.0.1}"
+
+# Use the release notes passed by CI; if there are none, say so explicitly.
+if [ -s "$DESCRIPTION_FILE" ]; then
+    DESCRIPTION=$(cat "$DESCRIPTION_FILE")
+else
+    DESCRIPTION="$DESCRIPTION_FALLBACK"
+fi
 
 echo "Publishing firmware v$VERSION to M5Burner..."
 echo ""
@@ -19,7 +28,7 @@ for TEMPLATE in "$TEMPLATE_DIR"/*.json; do
     echo "--- $KEY ---"
 
     # Fill the manifest template with the release version and description.
-    jq --arg version "$VERSION" --rawfile desc "$DESCRIPTION_FILE" '
+    jq --arg version "$VERSION" --arg desc "$DESCRIPTION" '
         .versionName = $version
         | .versionDescription = $desc
         | .binFile = (.binFile | sub("__VERSION__"; $version))
