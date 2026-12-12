@@ -18,6 +18,7 @@ const Locale LANG_RO = {
 	.MENU_WIFI_WPA_BF            = "wpa bruteforce",
 	.MENU_WIFI_WPA_BF_ALL        = "wpa bf toate rețele",
 	.MENU_WIFI_DEAUTH_ALL        = "deauth toate",
+	.MENU_WIFI_DEAUTH_DETECTOR   = "detector deauth",
 	.MENU_WIFI_EVIL_PORTAL       = "portal malițios",
 	.MENU_WIFI_EVIL_TWIN         = "geamăn malițios",
 	.MENU_WIFI_HANDSHAKE         = "captură handshake",
@@ -25,7 +26,11 @@ const Locale LANG_RO = {
 	.MENU_WIFI_PIXIE_DUST        = "pixie dust",
 	.MENU_WIFI_WPS_PBC           = "wps pbc",
 	.MENU_WIFI_CHANNEL_ANALYZER  = "analizor canale",
+	.MENU_WIFI_CSI_RADAR         = "radar CSI",
 	.MENU_WIFI_WEB_SERVER        = "server web",
+	.MENU_LAN_SCANNER   = "scaner LAN",
+	.MENU_LAN_PORTS      = "porturi",
+	.MENU_LAN_PORT_SCAN  = "scanează port",
 	.MENU_SETTINGS_WIFI_SSID     = "Wi-Fi SSID",
 
 	// Bluetooth menu
@@ -114,6 +119,7 @@ const Locale LANG_RO = {
 	.MENU_SETTINGS_TIMEZONE      = "fus orar",
 	.MENU_SETTINGS_SD_ROOT       = "montează SD în /crystal",
 	.MENU_SETTINGS_CUSTOMIZE_MENU = "personalizează meniul",
+	.MENU_SETTINGS_SYSTEM       = "sistem",
 
 	// Other menu
 	.MENU_OTHER                  = "altele",
@@ -135,7 +141,7 @@ const Locale LANG_RO = {
 	// System menu
 	.MENU_SYSTEM_INFO            = "info",
 	.MENU_SYSTEM_SHUTDOWN        = "oprire",
-	.MENU_SYSTEM_BATTERY_INFO    = "info baterie",
+	.MENU_SYSTEM_VERSION    = "versiune",
 
 	// Common text
 	.TXT_PRESS_A                 = "apasă A",
@@ -172,6 +178,8 @@ const Locale LANG_RO = {
 	.TXT_WIFI_SYNC_FAILED        = "Sincronizare eșuată",
 	.TXT_WIFI_TIME_SYNCED        = "Oră sincronizată",
 	.TXT_WIFI_NOT_CONNECTED      = "Fără Wi-Fi",
+	.TXT_PORT_OPEN               = "deschis",
+	.TXT_PORT_CLOSED             = "închis",
 	.TXT_WIFI_BF_LOADED          = "Încărcat: %d",
 	.TXT_WIFI_BF_DONE            = "Încercat: %d",
 	.TXT_WIFI_BF_ALL_NETS        = "Rețele: %d",
@@ -186,6 +194,9 @@ const Locale LANG_RO = {
 	.TXT_WIFI_HANDSHAKE_PACKETS   = "Handshakes: ",
 
 	.TXT_WIFI_NO_SCAN_DATA        = "Scanează rețelele mai întâi",
+	.TXT_CSI_RADAR_HOLD_STILL     = "Ține nemișcat",
+	.TXT_CSI_RADAR_TURN           = "Rotiți 360 încet",
+	.TXT_CSI_RADAR_SLOWER         = "Mai încet!",
 
 	// Bluetooth text
 	.TXT_BT_FILE_ERROR           = "Eroare fișier",

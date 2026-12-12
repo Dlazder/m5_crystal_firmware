@@ -18,6 +18,7 @@ const Locale LANG_ES = {
 	.MENU_WIFI_WPA_BF = "wpa fuerza bruta",
 	.MENU_WIFI_WPA_BF_ALL = "wpa bf todas redes",
 	.MENU_WIFI_DEAUTH_ALL = "deauth todas",
+	.MENU_WIFI_DEAUTH_DETECTOR = "detector deauth",
 	.MENU_WIFI_EVIL_PORTAL       = "evil portal",
 	.MENU_WIFI_EVIL_TWIN         = "evil twin",
 	.MENU_WIFI_HANDSHAKE         = "captura handshake",
@@ -25,7 +26,11 @@ const Locale LANG_ES = {
 	.MENU_WIFI_PIXIE_DUST        = "pixie dust",
 	.MENU_WIFI_WPS_PBC          = "wps pbc",
 	.MENU_WIFI_CHANNEL_ANALYZER  = "analizador de canales",
+	.MENU_WIFI_CSI_RADAR         = "radar CSI",
 	.MENU_WIFI_WEB_SERVER       = "servidor web",
+	.MENU_LAN_SCANNER  = "escaner LAN",
+	.MENU_LAN_PORTS      = "puertos",
+	.MENU_LAN_PORT_SCAN  = "escanear puerto",
 	.MENU_SETTINGS_WIFI_SSID      = "Wi-Fi SSID",
 
 	// Bluetooth menu
@@ -114,6 +119,7 @@ const Locale LANG_ES = {
 	.MENU_SETTINGS_TIMEZONE      = "zona horaria",
 	.MENU_SETTINGS_SD_ROOT       = "montar SD en /crystal",
 	.MENU_SETTINGS_CUSTOMIZE_MENU = "personalizar menú",
+	.MENU_SETTINGS_SYSTEM       = "sistema",
 
 	// Other menu
 	.MENU_OTHER = "otros",
@@ -135,7 +141,7 @@ const Locale LANG_ES = {
 	// System menu
 	.MENU_SYSTEM_INFO = "info",
 	.MENU_SYSTEM_SHUTDOWN = "apagar",
-	.MENU_SYSTEM_BATTERY_INFO = "batería",
+	.MENU_SYSTEM_VERSION = "versión",
 
 	// Common text
 	.TXT_PRESS_A = "pulsa A",
@@ -172,6 +178,8 @@ const Locale LANG_ES = {
 	.TXT_WIFI_SYNC_FAILED = "Sync fallido",
 	.TXT_WIFI_TIME_SYNCED = "Hora sincronizada",
 	.TXT_WIFI_NOT_CONNECTED = "Sin WiFi",
+	.TXT_PORT_OPEN = "abierto",
+	.TXT_PORT_CLOSED = "cerrado",
 	.TXT_WIFI_BF_LOADED = "Cargado: %d",
 	.TXT_WIFI_BF_DONE = "Intentado: %d",
 	.TXT_WIFI_BF_ALL_NETS = "Redes: %d",
@@ -186,6 +194,9 @@ const Locale LANG_ES = {
 	.TXT_WIFI_HANDSHAKE_PACKETS   = "Handshakes: ",
 
 	.TXT_WIFI_NO_SCAN_DATA        = "Escanea redes primero",
+	.TXT_CSI_RADAR_HOLD_STILL     = "No lo muevas",
+	.TXT_CSI_RADAR_TURN           = "Gira 360 despacio",
+	.TXT_CSI_RADAR_SLOWER         = "Más lento!",
 
 	// Bluetooth text
 	.TXT_BT_FILE_ERROR = "Error de archivo",

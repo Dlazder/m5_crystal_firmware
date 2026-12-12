@@ -18,6 +18,7 @@ const Locale LANG_IT = {
     .MENU_WIFI_WPA_BF             = "wpa bruteforce",
     .MENU_WIFI_WPA_BF_ALL         = "wpa bf tutte reti",
     .MENU_WIFI_DEAUTH_ALL         = "deauth tutte",
+    .MENU_WIFI_DEAUTH_DETECTOR    = "rilevatore deauth",
     .MENU_WIFI_EVIL_PORTAL       = "evil portal",
     .MENU_WIFI_EVIL_TWIN         = "evil twin",
     .MENU_WIFI_HANDSHAKE         = "cattura handshake",
@@ -25,7 +26,11 @@ const Locale LANG_IT = {
     .MENU_WIFI_PIXIE_DUST        = "pixie dust",
     .MENU_WIFI_WPS_PBC          = "wps pbc",
     .MENU_WIFI_CHANNEL_ANALYZER  = "analizzatore canali",
+    .MENU_WIFI_CSI_RADAR         = "radar CSI",
     .MENU_WIFI_WEB_SERVER       = "web server",
+    .MENU_LAN_SCANNER  = "scanner LAN",
+    .MENU_LAN_PORTS      = "porte",
+    .MENU_LAN_PORT_SCAN  = "scansiona porta",
     .MENU_SETTINGS_WIFI_SSID      = "Wi-Fi SSID",
 
     // Bluetooth menu
@@ -114,6 +119,7 @@ const Locale LANG_IT = {
     .MENU_SETTINGS_TIMEZONE       = "fuso orario",
     .MENU_SETTINGS_SD_ROOT        = "monta SD in /crystal",
     .MENU_SETTINGS_CUSTOMIZE_MENU = "personalizza menu",
+    .MENU_SETTINGS_SYSTEM         = "sistema",
 
     // Other menu
     .MENU_OTHER                   = "altro",
@@ -135,7 +141,7 @@ const Locale LANG_IT = {
     // System menu
     .MENU_SYSTEM_INFO             = "info",
     .MENU_SYSTEM_SHUTDOWN         = "spegni",
-    .MENU_SYSTEM_BATTERY_INFO     = "batteria",
+    .MENU_SYSTEM_VERSION     = "versione",
 
     // Common text
     .TXT_PRESS_A                  = "premi A",
@@ -172,6 +178,8 @@ const Locale LANG_IT = {
     .TXT_WIFI_SYNC_FAILED         = "Sync fallita",
     .TXT_WIFI_TIME_SYNCED         = "Ora sincronizzata",
     .TXT_WIFI_NOT_CONNECTED       = "No WiFi",
+    .TXT_PORT_OPEN                = "aperta",
+    .TXT_PORT_CLOSED              = "chiusa",
     .TXT_WIFI_BF_LOADED           = "Caricato: %d",
     .TXT_WIFI_BF_DONE             = "Tentato: %d",
     .TXT_WIFI_BF_ALL_NETS         = "Reti: %d",
@@ -186,6 +194,9 @@ const Locale LANG_IT = {
     .TXT_WIFI_HANDSHAKE_PACKETS   = "Handshake: ",
 
     .TXT_WIFI_NO_SCAN_DATA        = "Prima scansiona reti",
+    .TXT_CSI_RADAR_HOLD_STILL     = "Tieni fermo",
+    .TXT_CSI_RADAR_TURN           = "Ruota di 360",
+    .TXT_CSI_RADAR_SLOWER         = "Più lento!",
 
     // Bluetooth text
     .TXT_BT_FILE_ERROR            = "Errore file",

@@ -15,11 +15,19 @@
 #include "../functions/settings/ssidLoop.h"
 #include "../functions/settings/UIMenuLoop.h"
 #include "../functions/settings/settingsMenuItemsLoop.h"
+#include "../functions/settings/settingsSystemMenuLoop.h"
 
 
 // Wi-Fi functions
 #include "../functions/wifi/wifiApLoop.h"
 #include "../functions/wifi/wifiScanLoop.h"
+#include "../functions/wifi/lanScannerLoop.h"
+#include "../functions/wifi/selectedLanScannerMenuLoop.h"
+#include "../functions/wifi/lanScannerInfoLoop.h"
+#include "../functions/wifi/lanScannerPortsLoop.h"
+#include "../functions/wifi/lanScannerPortInfoLoop.h"
+#include "../functions/wifi/lanScannerPortScanLoop.h"
+#include "../functions/wifi/lanScannerDeauthLoop.h"
 #include "../functions/wifi/wifiDeauthLoop.h"
 #include "../functions/wifi/selectedWifiMenuLoop.h"
 #include "../functions/wifi/wifiInfoLoop.h"
@@ -38,6 +46,8 @@
 #include "../functions/wifi/wifiPmkidLoop.h"
 #include "../functions/wifi/wifiWpsPbcLoop.h"
 #include "../functions/wifi/wifiChannelAnalyzerLoop.h"
+#include "../functions/wifi/wifiCsiRadarLoop.h"
+#include "../functions/wifi/wifiDeauthDetectorLoop.h"
 #include "../functions/wifi/lfsWebUILoop.h"
 
 
@@ -137,6 +147,6 @@
 #include "../functions/other/flashlight/flashLightFlickerLoop.h"
 // System
 #include "../functions/other/system/systemInfoLoop.h"
+#include "../functions/other/system/systemVersionLoop.h"
 #include "../functions/other/system/systemMenuLoop.h"
 #include "../functions/other/system/shutdownLoop.h"
-#include "../functions/other/system/batteryLoop.h"

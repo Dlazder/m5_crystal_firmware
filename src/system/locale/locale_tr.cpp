@@ -18,6 +18,7 @@ const Locale LANG_TR = {
 	.MENU_WIFI_WPA_BF            = "wpa bruteforce",
 	.MENU_WIFI_WPA_BF_ALL        = "wpa bf tüm ağlar",
 	.MENU_WIFI_DEAUTH_ALL        = "deauth tümü",
+	.MENU_WIFI_DEAUTH_DETECTOR   = "deauth dedektörü",
 	.MENU_WIFI_EVIL_PORTAL       = "kötü portal",
 	.MENU_WIFI_EVIL_TWIN         = "kötü ikiz",
 	.MENU_WIFI_HANDSHAKE         = "handshake yakala",
@@ -25,7 +26,11 @@ const Locale LANG_TR = {
 	.MENU_WIFI_PIXIE_DUST        = "pixie dust",
 	.MENU_WIFI_WPS_PBC           = "wps pbc",
 	.MENU_WIFI_CHANNEL_ANALYZER  = "kanal analizörü",
+	.MENU_WIFI_CSI_RADAR         = "CSI radar",
 	.MENU_WIFI_WEB_SERVER        = "web sunucusu",
+	.MENU_LAN_SCANNER   = "LAN tarayici",
+	.MENU_LAN_PORTS      = "portlar",
+	.MENU_LAN_PORT_SCAN  = "port tara",
 	.MENU_SETTINGS_WIFI_SSID     = "Wi-Fi SSID",
 
 	// Bluetooth menu
@@ -114,6 +119,7 @@ const Locale LANG_TR = {
 	.MENU_SETTINGS_TIMEZONE      = "saat dilimi",
 	.MENU_SETTINGS_SD_ROOT       = "SD'yi /crystal'e bağla",
 	.MENU_SETTINGS_CUSTOMIZE_MENU = "menüyü özelleştir",
+	.MENU_SETTINGS_SYSTEM       = "sistem",
 
 	// Other menu
 	.MENU_OTHER                  = "diğer",
@@ -135,7 +141,7 @@ const Locale LANG_TR = {
 	// System menu
 	.MENU_SYSTEM_INFO            = "bilgi",
 	.MENU_SYSTEM_SHUTDOWN        = "kapat",
-	.MENU_SYSTEM_BATTERY_INFO    = "pil bilgisi",
+	.MENU_SYSTEM_VERSION    = "sürüm",
 
 	// Common text
 	.TXT_PRESS_A                 = "A'ya bas",
@@ -172,6 +178,8 @@ const Locale LANG_TR = {
 	.TXT_WIFI_SYNC_FAILED        = "Senkronizasyon başarısız",
 	.TXT_WIFI_TIME_SYNCED        = "Saat senkronlandı",
 	.TXT_WIFI_NOT_CONNECTED      = "Wi-Fi yok",
+	.TXT_PORT_OPEN               = "açık",
+	.TXT_PORT_CLOSED             = "kapalı",
 	.TXT_WIFI_BF_LOADED          = "Yüklendi: %d",
 	.TXT_WIFI_BF_DONE            = "Denendi: %d",
 	.TXT_WIFI_BF_ALL_NETS        = "Ağlar: %d",
@@ -186,6 +194,9 @@ const Locale LANG_TR = {
 	.TXT_WIFI_HANDSHAKE_PACKETS   = "Handshake: ",
 
 	.TXT_WIFI_NO_SCAN_DATA        = "Önce ağları tara",
+	.TXT_CSI_RADAR_HOLD_STILL     = "Sabit tutun",
+	.TXT_CSI_RADAR_TURN           = "Yavaşça 360 dönün",
+	.TXT_CSI_RADAR_SLOWER         = "Daha yavaş!",
 
 	// Bluetooth text
 	.TXT_BT_FILE_ERROR           = "Dosya hatası",

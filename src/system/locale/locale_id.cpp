@@ -18,6 +18,7 @@ const Locale LANG_ID = {
     .MENU_WIFI_WPA_BF             = "wpa bruteforce",
     .MENU_WIFI_WPA_BF_ALL         = "wpa bf semua net",
     .MENU_WIFI_DEAUTH_ALL         = "deauth semua",
+    .MENU_WIFI_DEAUTH_DETECTOR    = "detektor deauth",
     .MENU_WIFI_EVIL_PORTAL       = "evil portal",
     .MENU_WIFI_EVIL_TWIN         = "evil twin",
     .MENU_WIFI_HANDSHAKE         = "tangkap handshake",
@@ -25,7 +26,11 @@ const Locale LANG_ID = {
     .MENU_WIFI_PIXIE_DUST        = "pixie dust",
     .MENU_WIFI_WPS_PBC          = "wps pbc",
     .MENU_WIFI_CHANNEL_ANALYZER  = "analisis saluran",
+    .MENU_WIFI_CSI_RADAR         = "radar CSI",
     .MENU_WIFI_WEB_SERVER       = "server web",
+    .MENU_LAN_SCANNER  = "pemindai LAN",
+    .MENU_LAN_PORTS      = "port",
+    .MENU_LAN_PORT_SCAN  = "pindai port",
     .MENU_SETTINGS_WIFI_SSID      = "Wi-Fi SSID",
 
     // Bluetooth menu
@@ -114,6 +119,7 @@ const Locale LANG_ID = {
     .MENU_SETTINGS_TIMEZONE       = "zona waktu",
     .MENU_SETTINGS_SD_ROOT        = "pasang SD di /crystal",
     .MENU_SETTINGS_CUSTOMIZE_MENU = "sesuaikan menu",
+    .MENU_SETTINGS_SYSTEM         = "sistem",
 
     // Other menu
     .MENU_OTHER                   = "lainnya",
@@ -135,7 +141,7 @@ const Locale LANG_ID = {
     // System menu
     .MENU_SYSTEM_INFO             = "info",
     .MENU_SYSTEM_SHUTDOWN         = "matikan",
-    .MENU_SYSTEM_BATTERY_INFO     = "baterai",
+    .MENU_SYSTEM_VERSION     = "versi",
 
     // Common text
     .TXT_PRESS_A                  = "tekan A",
@@ -172,6 +178,8 @@ const Locale LANG_ID = {
     .TXT_WIFI_SYNC_FAILED         = "Sync gagal",
     .TXT_WIFI_TIME_SYNCED         = "Waktu disinkronkan",
     .TXT_WIFI_NOT_CONNECTED       = "Tidak ada WiFi",
+    .TXT_PORT_OPEN                = "terbuka",
+    .TXT_PORT_CLOSED              = "tertutup",
     .TXT_WIFI_BF_LOADED           = "Dimuat: %d",
     .TXT_WIFI_BF_DONE             = "Dicoba: %d",
     .TXT_WIFI_BF_ALL_NETS         = "Jaringan: %d",
@@ -186,6 +194,9 @@ const Locale LANG_ID = {
     .TXT_WIFI_HANDSHAKE_PACKETS   = "Handshake: ",
 
     .TXT_WIFI_NO_SCAN_DATA        = "Pindai jaringan dulu",
+    .TXT_CSI_RADAR_HOLD_STILL     = "Tahan diam",
+    .TXT_CSI_RADAR_TURN           = "Putar 360 pelan",
+    .TXT_CSI_RADAR_SLOWER         = "Lebih pelan!",
 
     // Bluetooth text
     .TXT_BT_FILE_ERROR            = "Error file",

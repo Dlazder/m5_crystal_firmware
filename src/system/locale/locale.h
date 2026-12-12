@@ -18,6 +18,7 @@ struct Locale {
 	const char* MENU_WIFI_WPA_BF;
 	const char* MENU_WIFI_WPA_BF_ALL;
 	const char* MENU_WIFI_DEAUTH_ALL;
+	const char* MENU_WIFI_DEAUTH_DETECTOR;
 	const char* MENU_WIFI_EVIL_PORTAL;
 	const char* MENU_WIFI_EVIL_TWIN;
 	const char* MENU_WIFI_HANDSHAKE;
@@ -25,7 +26,11 @@ struct Locale {
 	const char* MENU_WIFI_PIXIE_DUST;
 	const char* MENU_WIFI_WPS_PBC;
 	const char* MENU_WIFI_CHANNEL_ANALYZER;
+	const char* MENU_WIFI_CSI_RADAR;
 	const char* MENU_WIFI_WEB_SERVER;
+	const char* MENU_LAN_SCANNER;
+	const char* MENU_LAN_PORTS;
+	const char* MENU_LAN_PORT_SCAN;
 	const char* MENU_SETTINGS_WIFI_SSID;
 
 	// Bluetooth menu
@@ -114,6 +119,7 @@ struct Locale {
 	const char* MENU_SETTINGS_TIMEZONE;
 	const char* MENU_SETTINGS_SD_ROOT;
 	const char* MENU_SETTINGS_CUSTOMIZE_MENU;
+	const char* MENU_SETTINGS_SYSTEM;
 
 	// Other menu
 	const char* MENU_OTHER;
@@ -135,7 +141,7 @@ struct Locale {
 	// System menu
 	const char* MENU_SYSTEM_INFO;
 	const char* MENU_SYSTEM_SHUTDOWN;
-	const char* MENU_SYSTEM_BATTERY_INFO;
+	const char* MENU_SYSTEM_VERSION;
 
 
 	// Common text
@@ -173,6 +179,8 @@ struct Locale {
 	const char* TXT_WIFI_SYNC_FAILED;
 	const char* TXT_WIFI_TIME_SYNCED;
 	const char* TXT_WIFI_NOT_CONNECTED;
+	const char* TXT_PORT_OPEN;
+	const char* TXT_PORT_CLOSED;
 	const char* TXT_WIFI_BF_LOADED;      // printf format: "Loaded: %d"
 	const char* TXT_WIFI_BF_DONE;        // printf format: "Tried: %d"
 	const char* TXT_WIFI_BF_ALL_NETS;    // printf format: "Nets: %d"
@@ -186,6 +194,9 @@ struct Locale {
 	const char* TXT_WIFI_HANDSHAKE_PACKETS;
 
 	const char* TXT_WIFI_NO_SCAN_DATA;
+	const char* TXT_CSI_RADAR_HOLD_STILL;
+	const char* TXT_CSI_RADAR_TURN;
+	const char* TXT_CSI_RADAR_SLOWER;
 
 	// Bluetooth text
 	const char* TXT_BT_FILE_ERROR;

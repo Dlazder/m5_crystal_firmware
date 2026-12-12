@@ -14,6 +14,7 @@
     X(SETTINGS_SSID,         103, setSsidLoop) \
     X(SETTINGS_UI,           104, settingsUIMenuLoop) \
     X(SETTINGS_MENU_ITEMS,   105, settingsMenuItemsLoop) \
+    X(SETTINGS_SYSTEM,       106, settingsSystemMenuLoop) \
     \
     /* Wi-Fi (200-299) */ \
     X(WIFI,              200, wifiMenuLoop) \
@@ -36,6 +37,16 @@
     X(WEB_SERVER,        217, webServerLoop) \
     X(LFS_WEB_UI,        218, lfsWebUILoop) \
     X(WIFI_WPS_PBC,      219, wifiWpsPbcLoop) \
+    X(WIFI_CSI_RADAR,    220, wifiCsiRadarLoop) \
+    X(WIFI_CSI_RADAR_SELECTED, 221, wifiCsiRadarSelectedLoop) \
+    X(LAN_SCANNER,          222, lanScannerLoop) \
+    X(LAN_SCANNER_SELECTED, 223, selectedLanScannerMenuLoop) \
+    X(LAN_SCANNER_INFO,     224, lanScannerInfoLoop) \
+    X(LAN_SCANNER_PORTS,    225, lanScannerPortsLoop) \
+    X(LAN_SCANNER_PORT_INFO, 226, lanScannerPortInfoLoop) \
+    X(LAN_SCANNER_PORT_SCAN, 227, lanScannerPortScanLoop) \
+    X(LAN_SCANNER_DEAUTH,   228, lanScannerDeauthLoop) \
+    X(WIFI_DEAUTH_DETECTOR, 229, wifiDeauthDetectorLoop) \
     \
     /* Bluetooth (300-399) */ \
     X(BLUETOOTH,    300, bluetoothMenuLoop) \
@@ -114,14 +125,14 @@
     /* Other (700-799) */ \
     X(OTHER,              700, otherMenuLoop) \
     X(CLOCK,              701, clockLoop) \
-    X(BATTERY,            702, batteryLoop) \
+    X(SYSTEM_INFO,        702, systemInfoLoop) \
     X(SOUND_LEVEL,        703, soundLevelLoop) \
     X(FLASHLIGHT_MENU,    704, flashLightMenuLoop) \
     X(FLASHLIGHT,         705, flashLightLoop) \
     X(FLASHLIGHT_FLICKER, 706, flickerLoop) \
     X(LEVEL_TOOL,         707, levelToolLoop) \
     X(SYSTEM,             708, systemMenuLoop) \
-    X(SYSTEM_INFO,        709, systemInfoLoop) \
+    X(SYSTEM_VERSION,     709, systemVersionLoop) \
     X(SHUTDOWN,           710, shutdownLoop) \
     X(WEATHER,            711, weatherLoop) \
     \

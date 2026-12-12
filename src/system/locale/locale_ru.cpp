@@ -18,6 +18,7 @@ const Locale LANG_RU = {
 	.MENU_WIFI_WPA_BF            = "wpa брутфорс",
 	.MENU_WIFI_WPA_BF_ALL        = "wpa бф все сети",
 	.MENU_WIFI_DEAUTH_ALL        = "деаут все",
+	.MENU_WIFI_DEAUTH_DETECTOR   = "детектор деаут",
 	.MENU_WIFI_EVIL_PORTAL       = "evil portal",
 	.MENU_WIFI_EVIL_TWIN         = "evil twin",
 	.MENU_WIFI_HANDSHAKE         = "захват handshake",
@@ -25,7 +26,11 @@ const Locale LANG_RU = {
 	.MENU_WIFI_PIXIE_DUST        = "pixie dust",
 	.MENU_WIFI_WPS_PBC          = "wps pbc",
 	.MENU_WIFI_CHANNEL_ANALYZER  = "анализатор каналов",
+	.MENU_WIFI_CSI_RADAR         = "CSI радар",
 	.MENU_WIFI_WEB_SERVER       = "веб-сервер",
+	.MENU_LAN_SCANNER  = "сканер LAN",
+	.MENU_LAN_PORTS      = "порты",
+	.MENU_LAN_PORT_SCAN  = "сканировать порт",
 	.MENU_SETTINGS_WIFI_SSID      = "Wi-Fi SSID",
 
 	// Bluetooth menu
@@ -114,6 +119,7 @@ const Locale LANG_RU = {
 	.MENU_SETTINGS_TIMEZONE      = "часовой пояс",
 	.MENU_SETTINGS_SD_ROOT       = "монтировать SD в /crystal",
 	.MENU_SETTINGS_CUSTOMIZE_MENU = "настроить меню",
+	.MENU_SETTINGS_SYSTEM       = "система",
 
 	// Other menu
 	.MENU_OTHER                  = "другое",
@@ -135,7 +141,7 @@ const Locale LANG_RU = {
 	// System menu
 	.MENU_SYSTEM_INFO            = "инфо",
 	.MENU_SYSTEM_SHUTDOWN        = "выключить",
-	.MENU_SYSTEM_BATTERY_INFO    = "инфо батареи",
+	.MENU_SYSTEM_VERSION    = "версия",
 
 	// Common text
 	.TXT_PRESS_A                 = "нажмите A",
@@ -172,6 +178,8 @@ const Locale LANG_RU = {
 	.TXT_WIFI_SYNC_FAILED        = "Ошибка синхронизации",
 	.TXT_WIFI_TIME_SYNCED        = "Время синхронизировано",
 	.TXT_WIFI_NOT_CONNECTED      = "Нет Wi-Fi",
+	.TXT_PORT_OPEN               = "открыт",
+	.TXT_PORT_CLOSED             = "закрыт",
 	.TXT_WIFI_BF_LOADED          = "Загружено: %d",
 	.TXT_WIFI_BF_DONE            = "Проверено: %d",
 	.TXT_WIFI_BF_ALL_NETS        = "Сетей: %d",
@@ -186,6 +194,9 @@ const Locale LANG_RU = {
 	.TXT_WIFI_HANDSHAKE_PACKETS   = "Handshake: ",
 
 	.TXT_WIFI_NO_SCAN_DATA        = "Сначала просканируйте сети",
+	.TXT_CSI_RADAR_HOLD_STILL     = "Не двигайте",
+	.TXT_CSI_RADAR_TURN           = "Повернитесь на 360",
+	.TXT_CSI_RADAR_SLOWER         = "Медленнее!",
 
 	// Bluetooth text
 	.TXT_BT_FILE_ERROR           = "Ошибка файла",

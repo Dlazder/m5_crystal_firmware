@@ -18,6 +18,7 @@ const Locale LANG_DE = {
 	.MENU_WIFI_WPA_BF            = "wpa bruteforce",
 	.MENU_WIFI_WPA_BF_ALL        = "wpa bf all nets",
 	.MENU_WIFI_DEAUTH_ALL        = "deauth all",
+	.MENU_WIFI_DEAUTH_DETECTOR   = "deauth-detektor",
 	.MENU_WIFI_EVIL_PORTAL       = "evil portal",
 	.MENU_WIFI_EVIL_TWIN         = "evil twin",
 	.MENU_WIFI_HANDSHAKE         = "handshake erfassen",
@@ -25,7 +26,11 @@ const Locale LANG_DE = {
 	.MENU_WIFI_PIXIE_DUST        = "pixie dust",
 	.MENU_WIFI_WPS_PBC          = "wps pbc",
 	.MENU_WIFI_CHANNEL_ANALYZER  = "Kanal-Analyse",
+	.MENU_WIFI_CSI_RADAR         = "CSI-Radar",
 	.MENU_WIFI_WEB_SERVER       = "WebServer",
+	.MENU_LAN_SCANNER  = "LAN-Scanner",
+	.MENU_LAN_PORTS      = "Ports",
+	.MENU_LAN_PORT_SCAN  = "Port scannen",
 	.MENU_SETTINGS_WIFI_SSID      = "Wi-Fi SSID",
 
 	// Bluetooth menu
@@ -114,6 +119,7 @@ const Locale LANG_DE = {
 	.MENU_SETTINGS_TIMEZONE      = "Zeitzone",
 	.MENU_SETTINGS_SD_ROOT       = "SD in /crystal einhängen",
 	.MENU_SETTINGS_CUSTOMIZE_MENU = "Menü anpassen",
+	.MENU_SETTINGS_SYSTEM       = "system",
 
 	// Other menu
 	.MENU_OTHER                  = "sonstiges",
@@ -135,7 +141,7 @@ const Locale LANG_DE = {
 	// System menu
 	.MENU_SYSTEM_INFO            = "info",
 	.MENU_SYSTEM_SHUTDOWN        = "ausschalten",
-	.MENU_SYSTEM_BATTERY_INFO    = "akku",
+	.MENU_SYSTEM_VERSION    = "version",
 
 	// Common text
 	.TXT_PRESS_A                 = "A drücken",
@@ -172,6 +178,8 @@ const Locale LANG_DE = {
 	.TXT_WIFI_SYNC_FAILED        = "Sync fehlgeschlagen",
 	.TXT_WIFI_TIME_SYNCED        = "Zeit synchronisiert",
 	.TXT_WIFI_NOT_CONNECTED      = "Kein WLAN",
+	.TXT_PORT_OPEN               = "offen",
+	.TXT_PORT_CLOSED             = "geschlossen",
 	.TXT_WIFI_BF_LOADED          = "Geladen: %d",
 	.TXT_WIFI_BF_DONE            = "Versucht: %d",
 	.TXT_WIFI_BF_ALL_NETS        = "Netze: %d",
@@ -186,6 +194,9 @@ const Locale LANG_DE = {
 	.TXT_WIFI_HANDSHAKE_PACKETS   = "Handshakes: ",
 
 	.TXT_WIFI_NO_SCAN_DATA        = "Netze zuerst scannen",
+	.TXT_CSI_RADAR_HOLD_STILL     = "Stillhalten",
+	.TXT_CSI_RADAR_TURN           = "Langsam 360 drehen",
+	.TXT_CSI_RADAR_SLOWER         = "Langsamer!",
 				
 	// Bluetooth text
 	.TXT_BT_FILE_ERROR           = "Dateifehler",

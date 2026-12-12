@@ -9,6 +9,8 @@
 #include "../services/nrf24/nrf24.h"
 #include "../services/nfc/nfc.h"
 
+#include "../utils/networkUtils.h"
+
 // 1st layer utilities
 #include "../utils/statusBarUtils.h"
 #include "../utils/btnUtils.h"

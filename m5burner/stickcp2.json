@@ -1,0 +1,11 @@
+{
+    "firmwareName": "Crystal firmware for m5stickCPlus2",
+    "versionName": "__VERSION__",
+    "sourceUrl": "https://github.com/Dlazder/m5_crystal_firmware",
+    "categoryIds": ["CODEX_TOOLS", "SECURITY_RESEARCH", "NETWORK_COMMUNICATION"],
+    "deviceIds": ["STICKC_PLUS2"],
+    "visibility": "PUBLIC",
+    "versionDescription": "__DESCRIPTION__",
+    "binFile": "../crystal_firmware_m5stick-c-plus2_v__VERSION__.bin",
+    "coverFile": "./m5-burner-previews/stickcp2.gif"
+}
