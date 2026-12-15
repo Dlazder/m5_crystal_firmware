@@ -44,6 +44,10 @@ struct Locale {
 	const char* MENU_BT_SHUTTER;
 	const char* MENU_BT_BAD_BLE;
 	const char* MENU_BT_SNIFFER;
+	const char* MENU_BT_LED;
+	const char* MENU_BT_LED_POWER;
+	const char* MENU_BT_LED_EFFECT;
+	const char* MENU_BT_LED_SPEED;
 
 	// Files menu
 	const char* MENU_FILES;

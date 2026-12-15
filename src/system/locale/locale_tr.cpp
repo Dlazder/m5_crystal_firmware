@@ -44,6 +44,10 @@ const Locale LANG_TR = {
 	.MENU_BT_SHUTTER             = "deklanşör",
 	.MENU_BT_BAD_BLE             = "bad BLE",
 	.MENU_BT_SNIFFER             = "BLE sniffer",
+	.MENU_BT_LED                 = "LED BLE",
+	.MENU_BT_LED_POWER           = "güç",
+	.MENU_BT_LED_EFFECT          = "efekt",
+	.MENU_BT_LED_SPEED           = "hız",
 
 	// Files menu
 	.MENU_FILES                  = "dosyalar",

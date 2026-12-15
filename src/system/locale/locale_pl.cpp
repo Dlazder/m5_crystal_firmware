@@ -44,6 +44,10 @@ const Locale LANG_PL = {
 	.MENU_BT_SHUTTER             = "migawka",
 	.MENU_BT_BAD_BLE             = "bad BLE",
 	.MENU_BT_SNIFFER             = "sniffer BLE",
+	.MENU_BT_LED                 = "LED BLE",
+	.MENU_BT_LED_POWER           = "zasilanie",
+	.MENU_BT_LED_EFFECT          = "efekt",
+	.MENU_BT_LED_SPEED           = "prędkość",
 
 	// Files menu
 	.MENU_FILES                  = "pliki",

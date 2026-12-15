@@ -61,6 +61,12 @@
     X(BAD_BLE,      309, badBleLoop) \
     X(BT_MOUSE_JIGGLER, 310, bluetoothMouseJigglerLoop) \
     X(BT_SNIFFER,   311, bluetoothSnifferLoop) \
+    X(BT_LED,       312, bluetoothLedLoop) \
+    X(BT_LED_POWER, 313, bluetoothLedPowerLoop) \
+    X(BT_LED_BRIGHTNESS, 314, bluetoothLedBrightnessLoop) \
+    X(BT_LED_COLOR, 315, bluetoothLedColorLoop) \
+    X(BT_LED_EFFECT, 316, bluetoothLedEffectLoop) \
+    X(BT_LED_SPEED, 317, bluetoothLedSpeedLoop) \
     \
     /* NFC (400-449) */ \
     X(NFC,               400, nfcMenuLoop) \

@@ -44,6 +44,10 @@ const Locale LANG_RU = {
 	.MENU_BT_SHUTTER             = "затвор",
 	.MENU_BT_BAD_BLE             = "bad BLE",
 	.MENU_BT_SNIFFER             = "BLE сниффер",
+	.MENU_BT_LED                 = "LED BLE",
+	.MENU_BT_LED_POWER           = "питание",
+	.MENU_BT_LED_EFFECT          = "эффект",
+	.MENU_BT_LED_SPEED           = "скорость",
 
 	// Files menu
 	.MENU_FILES                  = "файлы",

@@ -44,6 +44,10 @@ const Locale LANG_RO = {
 	.MENU_BT_SHUTTER             = "obturator",
 	.MENU_BT_BAD_BLE             = "bad BLE",
 	.MENU_BT_SNIFFER             = "sniffer BLE",
+	.MENU_BT_LED                 = "LED BLE",
+	.MENU_BT_LED_POWER           = "alimentare",
+	.MENU_BT_LED_EFFECT          = "efect",
+	.MENU_BT_LED_SPEED           = "viteză",
 
 	// Files menu
 	.MENU_FILES                  = "fișiere",
