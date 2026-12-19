@@ -12,9 +12,28 @@ static const char* CHAR_FFF3 = "0000fff3-0000-1000-8000-00805f9b34fb";
 static const char* SERVICE_FFE0 = "0000ffe0-0000-1000-8000-00805f9b34fb";
 static const char* CHAR_FFE1 = "0000ffe1-0000-1000-8000-00805f9b34fb";
 
+// Set when the BLE stack has finished handling ESP_GATTC_DISCONNECT_EVT. That
+// event also removes the client from BLEDevice's peer map, so after it fires
+// the client can be deleted safely.
+static volatile bool disconnectSeen = false;
+
+class ClientCallbacks : public BLEClientCallbacks {
+	void onConnect(BLEClient*) override {}
+	void onDisconnect(BLEClient*) override { disconnectSeen = true; }
+};
+static ClientCallbacks clientCallbacks;
+
 void disconnect() {
 	if (client != nullptr) {
-		if (client->isConnected()) client->disconnect();
+		if (client->isConnected()) {
+			disconnectSeen = false;
+			client->disconnect();
+			// The close is asynchronous: the client stays referenced by the BLE
+			// stack until DISCONNECT_EVT is handled. Deleting it earlier leaves a
+			// dangling pointer, and the next event (e.g. reconnect) crashes.
+			uint32_t start = millis();
+			while (!disconnectSeen && millis() - start < 1000) delay(10);
+		}
 		delete client;
 		client = nullptr;
 	}
@@ -30,11 +49,10 @@ bool connect(const String& address, uint8_t addressType) {
 	}
 
 	client = new BLEClient();
+	client->setClientCallbacks(&clientCallbacks);
 	BLEAddress addr(std::string(address.c_str()));
 	if (!client->connect(addr, (esp_ble_addr_type_t)addressType)) {
-		delete client;
-		client = nullptr;
-		connected = false;
+		disconnect();
 		return false;
 	}
 
@@ -52,10 +70,7 @@ bool connect(const String& address, uint8_t addressType) {
 	}
 
 	if (writeChar == nullptr) {
-		client->disconnect();
-		delete client;
-		client = nullptr;
-		connected = false;
+		disconnect();
 		return false;
 	}
 

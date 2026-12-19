@@ -115,21 +115,25 @@ static String fmtUtcOffset(int offsetSeconds) {
 	return String(buf);
 }
 
+// Inline control adapter installed in every setting (see Settings::control).
+#define SETTING_CONTROL(type, live) \
+	{type, nullptr, settingGet, settingNext, settingPreview, settingCommit, settingFormat, settingConflict, live}
+
 // Defaults of TOGGLE and RANGE settings are the variables' initial values (conf.h / globals.h).
 #define TOGGLE_SETTING(key, var, onChange) \
-	{key, SettingType::TOGGLE, SettingGroup::NONE, &var, sizeof(var), SETTING_DEF_INITIAL, 0, 1, nullptr, 0, nullptr, onChange}
+	{SETTING_CONTROL(MenuControlType::TOGGLE, false), key, SettingType::TOGGLE, SettingGroup::NONE, &var, sizeof(var), SETTING_DEF_INITIAL, 0, 1, nullptr, 0, nullptr, onChange, false}
 
 // live: every step is applied while editing (preview), ESC restores the old value.
 #define RANGE_SETTING(key, var, lo, hi, fmt, live, onChange) \
-	{key, SettingType::RANGE, SettingGroup::NONE, &var, sizeof(var), SETTING_DEF_INITIAL, lo, hi, nullptr, 0, fmt, onChange, live}
+	{SETTING_CONTROL(MenuControlType::RANGE, live), key, SettingType::RANGE, SettingGroup::NONE, &var, sizeof(var), SETTING_DEF_INITIAL, lo, hi, nullptr, 0, fmt, onChange, live}
 
 // One of an explicit list of values.
 #define LIST_SETTING(key, var, list, listCount, def, fmt, onChange) \
-	{key, SettingType::LIST, SettingGroup::NONE, &var, sizeof(var), def, 0, 0, list, listCount, fmt, onChange}
+	{SETTING_CONTROL(MenuControlType::LIST, false), key, SettingType::LIST, SettingGroup::NONE, &var, sizeof(var), def, 0, 0, list, listCount, fmt, onChange, false}
 
 // Pins of one group must not collide (checked by Settings::hasConflict).
 #define PIN_SETTING(key, group, var, def) \
-	{key, SettingType::PIN, SettingGroup::group, &var, sizeof(var), def, 0, 0, devicePins, devicePinsCount, nullptr, nullptr}
+	{SETTING_CONTROL(MenuControlType::LIST, false), key, SettingType::PIN, SettingGroup::group, &var, sizeof(var), def, 0, 0, devicePins, devicePinsCount, nullptr, nullptr, false}
 
 static const Setting settingsRegistry[] = {
 	TOGGLE_SETTING("icons",          iconsEnabled,     nullptr),

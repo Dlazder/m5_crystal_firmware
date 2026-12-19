@@ -4,7 +4,7 @@
 // Each setting is described once in registry.h (NVS key, runtime variable, default,
 // allowed values). The service owns loading, validated writes, reset and the
 // pin-conflict check; menus only render and edit what is registered here
-// (see MENU::setting in globals.h and the editing mode in menuUtils.h).
+// through its MenuControl adapter (see Settings::control and menuUtils.h).
 //
 // Header-only: relies on getData()/setData() from storageUtils.h, so it must be
 // included after it.
@@ -12,6 +12,7 @@
 #include <Arduino.h>
 #include <limits.h>
 #include <string.h>
+#include "../../utils/menuControl.h"
 
 enum class SettingType : uint8_t {
 	TOGGLE, // 0 / 1, flipped by Enter and drawn as a checkbox
@@ -28,7 +29,10 @@ enum class SettingType : uint8_t {
 enum class SettingGroup : uint8_t { NONE, RF_PINS, NRF_PINS, PN532_PINS, RC522_PINS, IR_PINS, UART_PINS };
 
 struct Setting {
-	const char*    key;   // NVS key; also MENU::settingKey of the menu item bound to it
+	// Must stay the first member: the generic control callbacks recover the
+	// Setting* from the MenuControl* the menu passes back (see settingOf below).
+	MenuControl    control;
+	const char*    key;   // NVS key
 	SettingType    type;
 	SettingGroup   group;
 	void*          var;     // runtime source of truth
@@ -45,6 +49,15 @@ struct Setting {
 // True while load() runs: onChange functions skip effects that make no sense at boot
 // (confirmation beep, rebuilding a canvas that setup() has not created yet).
 static bool settingsLoading = false;
+
+// Generic MenuControl callbacks, defined at the end of this header. Declared here
+// because registry.h installs them into every Setting's MenuControl.
+static int settingGet(const MenuControl* c);
+static int settingNext(const MenuControl* c, int v, int dir);
+static void settingPreview(const MenuControl* c, int v);
+static void settingCommit(const MenuControl* c, int v);
+static String settingFormat(const MenuControl* c, int v);
+static bool settingConflict(const MenuControl* c, int v);
 
 #include "registry.h"
 
@@ -73,6 +86,12 @@ const Setting* find(const char* key) {
 		if (strcmp(settingsRegistry[i].key, key) == 0) return &settingsRegistry[i];
 	}
 	return nullptr;
+}
+
+// MenuControl adapter for a registered setting, used by MENU items.
+const MenuControl* control(const char* key) {
+	const Setting* s = find(key);
+	return s ? &s->control : nullptr;
 }
 
 int get(const Setting* s) {
@@ -188,3 +207,35 @@ String format(const Setting* s, int v) {
 }
 
 } // namespace Settings
+
+// MenuControl implementation for settings: runtime state and NVS persistence
+// stay inside the settings service.
+static const Setting* settingOf(const MenuControl* c) {
+	return reinterpret_cast<const Setting*>(c);
+}
+
+static int settingGet(const MenuControl* c) {
+	return Settings::get(settingOf(c));
+}
+
+static int settingNext(const MenuControl* c, int v, int dir) {
+	return Settings::step(settingOf(c), v, dir);
+}
+
+static void settingPreview(const MenuControl* c, int v) {
+	Settings::set(settingOf(c), v, false);
+}
+
+static void settingCommit(const MenuControl* c, int v) {
+	const Setting* s = settingOf(c);
+	if (s->live) Settings::commit(s);
+	else Settings::set(s, v);
+}
+
+static String settingFormat(const MenuControl* c, int v) {
+	return Settings::format(settingOf(c), v);
+}
+
+static bool settingConflict(const MenuControl* c, int v) {
+	return Settings::hasConflict(settingOf(c), v);
+}

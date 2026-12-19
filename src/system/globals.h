@@ -35,12 +35,13 @@ int localesCount = sizeof(locales) / sizeof(locales[0]);
 Preferences preferences;
 
 #include "icons.h"
+#include "../utils/menuControl.h"
 
 struct MENU {
   int command;
   String name;
   const uint8_t* icon;       // nullptr if no icon (14x14 1-bit bitmap)
-  const char* settingKey;    // nullptr if not a setting; if set, key of a setting in the settings registry (services/settings): Enter flips a toggle or edits a pin/range inline, and ignores command
+  const MenuControl* control; // nullptr if a plain item; if set, Enter flips/edits it inline and `command` is ignored
 };
 
 bool hasImu = false;
