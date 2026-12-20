@@ -1,30 +1,22 @@
 // PID::BT_LED_SELECTED
 //
 // Connects to the strip chosen in PID::BT_LED_SCAN and shows the control menu
-// with inline controls (power, brightness, color, effect, speed). Each control
-// lives in its own `led*Control.h` file next to this one.
+// with inline controls (power, brightness, effect, speed) and the separate
+// RGB picker process (PID::BT_LED_COLOR).
 
 #include "ledPowerControl.h"
 #include "ledBrightnessControl.h"
-#include "ledColorControl.h"
 #include "ledEffectControl.h"
 #include "ledSpeedControl.h"
 
-static volatile int ledConnectState = 0; // 0 idle, 1 busy, 2 ok, 3 failed
-static String ledSelectedAddr;
-static uint8_t ledSelectedType = 0;
-
-static void ledConnectTaskFunc(void* param) {
-	bool ok = BleLed::connect(ledSelectedAddr, ledSelectedType);
-	ledConnectState = ok ? 2 : 3;
-	vTaskDelete(NULL);
-}
+static bool ledConnecting = false;
+static uint8_t ledConnectError = 0;
 
 void selectedBluetoothLedLoop() {
 	bool setup = isSetup();
 
 	// Entered from the scanned list (PID::BT_LED_SCAN): read the selected row
-	// from cursor and start connecting in the background.
+	// from cursor and start a non-blocking connection attempt.
 	if (setup && previousProcess == PID::BT_LED_SCAN) {
 		int idx = cursor - 2;
 		if (idx < 0 || idx >= ledDeviceCount) {
@@ -32,41 +24,67 @@ void selectedBluetoothLedLoop() {
 			return;
 		}
 		ledSelectedIndex = idx;
-		ledSelectedAddr = ledDevAddr[idx];
-		ledSelectedType = ledDevType[idx];
-		ledConnectState = 1;
-		BleLed::disconnect();
+		Serial.printf("[led] selected %d: addr=%s type=%u\n",
+			idx, ledDevAddr[idx].c_str(), (unsigned)ledDevType[idx]);
+		BleLed::startConnect(ledDevAddr[idx], ledDevType[idx]);
+		ledConnecting = true;
 		centeredPrint(L->TXT_CONNECTING, MEDIUM_TEXT);
-		if (xTaskCreate(ledConnectTaskFunc, "ledConn", 8192, NULL, 1, NULL) != pdPASS) {
-			ledConnectState = 3;
-		}
 		return;
 	}
 
-	if (ledConnectState == 1) {
-		centeredPrint(L->TXT_CONNECTING, MEDIUM_TEXT, true);
-		drawSpinner();
-		canvas.pushSprite(0, getStatusBarHeight());
-		return;
-	}
-	if (ledConnectState == 2) {
-		ledConnectState = 0;
-		cursor = 0;
-		ledPowerReset();
-		ledBrightnessReset();
-		ledColorReset();
-		ledEffectReset();
-		ledSpeedReset();
-		soundSuccess();
-		// Re-enter so the control menu is drawn through the normal setup path.
-		changeProcess(PID::BT_LED_SELECTED);
-		return;
-	}
-	if (ledConnectState == 3) {
-		ledConnectState = 0;
-		centeredPrint(L->TXT_FAILED, MEDIUM_TEXT);
-		delay(800);
-		soundError();
+	if (ledConnecting) {
+		BleLed::ConnectStatus status = BleLed::pollConnect();
+		if (status == BleLed::CONNECT_PENDING) {
+			if (isBtnBWasPressed() || isKbEscPressed()) {
+				Serial.println("[led] connect cancel requested");
+				BleLed::cancelConnect();
+				ledConnecting = false;
+				changeProcess(PID::BT_LED_SCAN);
+				return;
+			}
+			centeredPrint(L->TXT_CONNECTING, MEDIUM_TEXT, true);
+			drawSpinner();
+			canvas.pushSprite(0, getStatusBarHeight());
+			return;
+		}
+		ledConnecting = false;
+
+		if (status == BleLed::CONNECT_OK) {
+			cursor = 0;
+			if (ledSelectedIndex >= 0 && ledSelectedIndex < ledDeviceCount) {
+				uint8_t used = BleLed::connectedAddressType();
+				if (ledDevType[ledSelectedIndex] != used) {
+					Serial.printf("[led] device %d address type %u -> %u\n",
+						ledSelectedIndex, (unsigned)ledDevType[ledSelectedIndex],
+						(unsigned)used);
+					ledDevType[ledSelectedIndex] = used;
+				}
+			}
+			ledPowerReset();
+			ledBrightnessReset();
+			ledColorPickerReset();
+			ledEffectReset();
+			ledSpeedReset();
+			// Re-enter so the control menu is drawn through the normal setup path.
+			changeProcess(PID::BT_LED_SELECTED);
+			return;
+		}
+
+		if (status == BleLed::CONNECT_CANCELLED) {
+			changeProcess(PID::BT_LED_SCAN);
+			return;
+		}
+
+		ledConnectError = (uint8_t)status;
+		const char* reason = "ble init";
+		if (ledConnectError == BleLed::SERVICE_NOT_FOUND) reason = "no FFF0/FFE0 service";
+		else if (ledConnectError == BleLed::CHAR_NOT_FOUND) reason = "no write char";
+		else if (ledConnectError == BleLed::CONNECT_FAILED) reason = "connect failed";
+		Serial.printf("[led] FAILED: %s, heap=%u max=%u\n", reason,
+			(unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
+		String lines[] = { L->TXT_FAILED, reason };
+		centeredPrintRows(lines, 2, MEDIUM_TEXT);
+		delay(1800);
 		changeProcess(PID::BT_LED_SCAN);
 		return;
 	}
@@ -85,7 +103,7 @@ void selectedBluetoothLedLoop() {
 		{PID::BT_LED_SCAN, L->MENU_BACK,                Icons::back},
 		{PID::PLACEHOLDER, L->MENU_BT_LED_POWER,        Icons::bulb,            &ledPowerControl},
 		{PID::PLACEHOLDER, L->MENU_SETTINGS_BRIGHTNESS, Icons::bulb,            &ledBrightnessControl},
-		{PID::PLACEHOLDER, L->MENU_SETTINGS_COLORS,     Icons::personalization, &ledColorControl},
+		{PID::BT_LED_COLOR, L->MENU_SETTINGS_COLORS,    Icons::personalization},
 		{PID::PLACEHOLDER, L->MENU_BT_LED_EFFECT,       Icons::bulb,            &ledEffectControl},
 		{PID::PLACEHOLDER, L->MENU_BT_LED_SPEED,        Icons::clock,           &ledSpeedControl},
 	};

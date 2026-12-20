@@ -1,7 +1,5 @@
 // PID::BT_LED_SCAN
 
-#include <esp_wifi.h>
-
 enum {
 	LED_SCAN_PHASE_SCAN = 0,
 	LED_SCAN_PHASE_LIST,
@@ -17,7 +15,11 @@ static int ledSelectedIndex = -1; // index into the list chosen for control
 
 static volatile bool ledScanRunning = false;
 static volatile bool ledScanDone = false;
-static volatile bool ledWifiPaused = false;
+static volatile bool ledScanTaskAlive = false;
+static volatile bool ledScanCancel = false;
+static volatile bool ledScanStarted = false;
+static volatile bool ledScanTimeout = false;
+static uint32_t ledScanStartMs = 0;
 static TaskHandle_t ledScanTask = NULL;
 
 static const char* const LED_NAME_PREFIXES[] = {
@@ -43,40 +45,91 @@ static bool ledIsCandidate(BLEAdvertisedDevice& device) {
 	return false;
 }
 
-static void ledScanTaskFunc(void* param) {
-	esp_wifi_stop();
-	ledWifiPaused = true;
-	delay(20);
+// Abort a scan that is still in progress when leaving the LED screens.
+void ledCancelScan() {
+	if (!ledScanRunning && !ledScanTaskAlive && !ledScanStarted) return;
 
+	Serial.printf("[led] cancelling scan (alive=%d started=%d done=%d)\n",
+		(int)ledScanTaskAlive, (int)ledScanStarted, (int)ledScanDone);
+	ledScanCancel = true;
+	uint32_t start = millis();
+	while (ledScanTaskAlive && millis() - start < 1000) delay(5);
+	if (ledScanStarted && !ledScanDone) {
+		BLEDevice::getScan()->stop();
+	}
+	ledScanCancel = false;
+	ledScanRunning = false;
+	ledScanDone = false;
+	ledScanStarted = false;
+	ledScanTimeout = false;
+}
+
+static void ledScanComplete(BLEScanResults results) {
+	(void)results;
+	ledScanDone = true;
+}
+
+static void ledScanTaskFunc(void* param) {
+	delay(20);
 	BLEDevice::init("");
+
+	if (ledScanCancel) {
+		ledScanTaskAlive = false;
+		vTaskDelete(NULL);
+		return;
+	}
+
 	BLEScan* scan = BLEDevice::getScan();
 	scan->setActiveScan(true);
 	scan->setInterval(100);
 	scan->setWindow(99);
 	scan->clearResults();
-	scan->start(6, false);
+	Serial.printf("[led] scan starting, heap=%u max=%u\n",
+		(unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
 
-	if (ledWifiPaused) {
-		esp_wifi_start();
-		ledWifiPaused = false;
+	// Non-blocking scan: the completion callback sets ledScanDone. A blocking
+	// start() waits forever on a library semaphore if no completion event
+	// arrives (e.g. after a failed/lingering connection), freezing the UI.
+	bool started = scan->start(6, ledScanComplete, false);
+	ledScanStarted = true;
+	if (!started) {
+		Serial.println("[led] scan start failed");
+		ledScanDone = true;
+	} else if (ledScanCancel) {
+		scan->stop();
+		ledScanDone = true;
 	}
-	ledScanDone = true;
+
+	ledScanTaskAlive = false;
 	vTaskDelete(NULL);
 }
 
 static void ledStartScan() {
 	ledScanPhase = LED_SCAN_PHASE_SCAN;
-	if (!ledScanRunning) {
-		ledScanDone = false;
-		ledScanRunning = true;
-		if (xTaskCreate(ledScanTaskFunc, "ledScan", 6144, NULL, 1, &ledScanTask) != pdPASS) {
-			ledScanRunning = false;
-		}
+	if (ledScanRunning) return;
+
+	ledScanDone = false;
+	ledScanTimeout = false;
+	ledScanStarted = false;
+	ledScanCancel = false;
+	ledScanRunning = true;
+	ledScanStartMs = millis();
+	ledScanTaskAlive = true;
+
+	Serial.printf("[led] scan task: heap=%u max=%u\n",
+		(unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
+	if (xTaskCreate(ledScanTaskFunc, "ledScan", 5120, NULL, 1, &ledScanTask) != pdPASS) {
+		Serial.printf("[led] scan task create failed, heap=%u max=%u\n",
+			(unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
+		ledScanTaskAlive = false;
+		ledScanRunning = false;
+		ledScanTimeout = true; // reuse failure state so the UI does not spin forever
 	}
 }
 
 static void ledBuildMenu() {
 	ledScanRunning = false;
+	ledScanStarted = false;
 
 	BLEScanResults results = BLEDevice::getScan()->getResults();
 	int total = results.getCount();
@@ -99,11 +152,16 @@ static void ledBuildMenu() {
 		menu[2 + count] = { PID::BT_LED_SELECTED, name, Icons::bulb, nullptr };
 		ledDevAddr[count] = device.getAddress().toString().c_str();
 		ledDevType[count] = (uint8_t)device.getAddressType();
+		Serial.printf("[led] candidate %d: %s addr=%s type=%u rssi=%d\n",
+			count, name.c_str(), ledDevAddr[count].c_str(),
+			(unsigned)ledDevType[count], (int)device.getRSSI());
 		count++;
 	}
 
 	ledScanMenu = menu;
 	ledDeviceCount = count;
+	Serial.printf("[led] scan done: %d results, %d LED candidates, heap=%u max=%u\n",
+		total, count, (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
 	cursor = 0;
 	ledScanPhase = LED_SCAN_PHASE_LIST;
 	drawMenu(ledScanMenu, ledDeviceCount + 2);
@@ -131,26 +189,50 @@ void bluetoothLedScanLoop() {
 		ledScanMenu = nullptr;
 		ledDeviceCount = 0;
 		ledSelectedIndex = -1;
+		// If a previous scan is still running, let it finish instead of
+		// starting a second one on top of it.
+		if (ledScanRunning && !ledScanDone) {
+			ledScanPhase = LED_SCAN_PHASE_SCAN;
+			return;
+		}
+		ledScanRunning = false;
+		ledScanDone = false;
+		ledScanTimeout = false;
 		ledStartScan();
 		return;
 	}
 
 	if (ledScanPhase == LED_SCAN_PHASE_SCAN) {
+		if (ledScanTimeout) {
+			Serial.printf("[led] scan failed, heap=%u max=%u\n",
+				(unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMaxAllocHeap());
+			String lines[] = { L->TXT_FAILED, "no memory" };
+			centeredPrintRows(lines, 2, MEDIUM_TEXT);
+			if (isBtnAWasPressed() || isBtnBWasPressed() || isKbEscPressed() || isKbEnterPressed()) {
+				ledScanTimeout = false;
+				ledStartScan();
+			} else if (checkExit(PID::BLUETOOTH)) {
+				ledScanTimeout = false;
+			}
+			return;
+		}
 		if (ledScanRunning && ledScanDone) {
 			ledBuildMenu();
 		} else if (ledScanRunning) {
+			// Safety net: if the controller never delivers the scan-complete
+			// event, stop scanning after 12 s and use what was collected.
+			if (millis() - ledScanStartMs > 12000) {
+				Serial.println("[led] scan timeout, stopping");
+				BLEDevice::getScan()->stop();
+				ledScanDone = true;
+				return;
+			}
 			centeredPrint(L->TXT_SCANNING, MEDIUM_TEXT, true);
 			drawSpinner();
 			canvas.pushSprite(0, getStatusBarHeight());
 			checkExit(PID::BLUETOOTH);
 			return;
 		} else if (ledScanMenu == nullptr) {
-			ledStartScan();
-			return;
-		}
-
-		// If the scan finished while we were away, fall through to the list.
-		if (ledScanPhase == LED_SCAN_PHASE_SCAN && ledScanMenu == nullptr) {
 			ledStartScan();
 			return;
 		}

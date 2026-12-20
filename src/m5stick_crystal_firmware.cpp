@@ -17,6 +17,17 @@ void setup() {
   Serial2.begin(UartCfg::baud, SERIAL_8N1, UartCfg::rx, UartCfg::tx);
   Serial2.setTimeout(50);
 
+  // Put display sprites in PSRAM when the board has it (e.g. M5StickC Plus2):
+  // frees ~45 KB of internal RAM for WiFi/BLE/speaker without any runtime
+  // memory juggling. M5GFX falls back to internal RAM if PSRAM is absent.
+  bool usePsram = psramFound();
+  if (usePsram) {
+    canvas.setPsram(true);
+    statusBarCanvas.setPsram(true);
+  }
+  Serial.printf("[DEBUG] PSRAM: %s, free=%u, heap=%u\n",
+    usePsram ? "yes" : "no", (unsigned)ESP.getFreePsram(), (unsigned)ESP.getFreeHeap());
+
   // RGB332 sprite keeps the buffer at half size (see canvasColorDepth in globals.h).
   canvas.setColorDepth(canvasColorDepth);
   canvas.createSprite(DISP.width(), DISP.height() - getStatusBarHeight());

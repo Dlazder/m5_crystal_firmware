@@ -63,6 +63,7 @@
     X(BT_SNIFFER,   311, bluetoothSnifferLoop) \
     X(BT_LED_SCAN,      312, bluetoothLedScanLoop) \
     X(BT_LED_SELECTED,  313, selectedBluetoothLedLoop) \
+    X(BT_LED_COLOR,     314, bluetoothLedColorLoop) \
     \
     /* NFC (400-449) */ \
     X(NFC,               400, nfcMenuLoop) \
