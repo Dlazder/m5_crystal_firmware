@@ -5,8 +5,8 @@ void flashLightMenuLoop() {
 		{PID::OTHER,              L->MENU_BACK, Icons::back},
 		{PID::FLASHLIGHT,         L->MENU_OTHER_FLASHLIGHT, Icons::flashlight},
 		{PID::FLASHLIGHT_FLICKER, L->MENU_OTHER_FLICKER, Icons::flashlight},
-		{PID::FLASHLIGHT_MENU,    L->MENU_SETTINGS_BRIGHTNESS, nullptr, "brightness"},
-		{PID::FLASHLIGHT_MENU,    L->MENU_SETTINGS_COLORS, nullptr, "colorIndex"},
+		{PID::FLASHLIGHT_MENU,    L->MENU_SETTINGS_BRIGHTNESS, nullptr, Settings::control("brightness")},
+		{PID::FLASHLIGHT_MENU,    L->MENU_SETTINGS_COLORS, nullptr, Settings::control("colorIndex")},
 	};
 	int flashLightMenuSize = sizeof(flashLightMenu) / sizeof(MENU);
 

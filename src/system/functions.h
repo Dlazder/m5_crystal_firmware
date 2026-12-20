@@ -83,6 +83,9 @@
 #include "../functions/bluetooth/bluetoothSnifferLoop.h"
 #include "../functions/bluetooth/badBleLoop.h"
 #include "../functions/bluetooth/bluetoothMouseJigglerLoop.h"
+#include "../functions/bluetooth/led/bluetoothLedScanLoop.h"
+#include "../functions/bluetooth/led/bluetoothLedColorLoop.h"
+#include "../functions/bluetooth/led/selectedBluetoothLedLoop.h"
 
 
 // NFC functions

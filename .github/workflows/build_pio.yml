@@ -145,10 +145,8 @@ jobs:
         env:
           M5_AUTH_EMAIL: ${{ secrets.M5_AUTH_EMAIL }}
           M5_AUTH_PASSWORD: ${{ secrets.M5_AUTH_PASSWORD }}
-          M5_BURNER_CLI_VERSION: "1.0.0"
         run: |
-          # m5-burner-cli prints the raw access token (no JSON wrapper).
-          export M5_BURNER_TOKEN="$(npx -y "m5-burner-cli@$M5_BURNER_CLI_VERSION" auth login --email "$M5_AUTH_EMAIL" --password "$M5_AUTH_PASSWORD")"
+          export M5_BURNER_TOKEN="$(npx -y "m5-burner-cli" auth login)"
           if [ -z "$M5_BURNER_TOKEN" ]; then
             echo "::error::Failed to obtain M5Burner auth token from login"
             exit 1

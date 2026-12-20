@@ -25,16 +25,23 @@ const int MENU_CHECKBOX_SIZE = 10; // 10x10 pixels for toggle checkboxes
 const int MENU_CHECKBOX_SCROLLBAR_GAP = 3; // gap between checkbox and scrollbar
 const int MENU_VISIBLE_ITEMS = 5; // max menu items rendered at once
 
-// Inline editing of a pin/range setting registered in the settings service
-// (MENU::settingKey found in the registry). While editing, the pending value
-// lives here and is only persisted on confirm. Toggles are flipped directly.
+// Inline editing of a MENU::control item. While editing, the pending value
+// lives here; live controls are applied step by step through preview() and
+// restored by ESC, others only apply through commit() on confirm. Toggles are
+// flipped directly in menuLoop.
 static bool menuEditing = false;
+static const MenuControl* menuEditControl = nullptr;
 static int menuEditValue = 0;
-static int menuEditOriginal = 0; // value before editing, restored by ESC on live settings
+static int menuEditOriginal = 0; // value before editing, restored by ESC on live controls
 
-// The registered setting bound to a menu item, or nullptr for plain items.
-static const Setting* menuItemSetting(const MENU& item) {
-	return item.settingKey != nullptr ? Settings::find(item.settingKey) : nullptr;
+// Abandon an in-progress inline edit (e.g. the BLE strip disconnected while
+// the user was stepping a control). Live controls are reverted first.
+void menuCancelEdit() {
+	if (!menuEditing) return;
+	const MenuControl* c = menuEditControl;
+	if (c != nullptr && c->live && c->preview != nullptr) c->preview(c, menuEditOriginal);
+	menuEditing = false;
+	menuEditControl = nullptr;
 }
 
 void drawMenu(MENU menu[], int size) {
@@ -70,18 +77,18 @@ void drawMenu(MENU menu[], int size) {
 		}
 		String label = menu[i].name.substring(0, MENU_LABEL_MAX_CHARS);
 
-		// Value of a pin/range setting, right-aligned; "!" marks a conflicting pin,
-		// "<...>" marks the item being edited.
-		const Setting* setting = menuItemSetting(menu[i]);
-		bool isToggle = (setting != nullptr && setting->type == SettingType::TOGGLE);
-		bool hasValue = (setting != nullptr && !isToggle);
+		// Value of a RANGE/LIST control, right-aligned; "!" marks a reported
+		// conflict, "<...>" marks the item being edited.
+		const MenuControl* control = menu[i].control;
+		bool isToggle = (control != nullptr && control->type == MenuControlType::TOGGLE);
+		bool hasValue = (control != nullptr && !isToggle);
 		String valueText = "";
 		int valueX = 0;
 		if (hasValue) {
 			bool editing = menuEditing && selected;
-			int v = editing ? menuEditValue : Settings::get(setting);
-			valueText = Settings::format(setting, v);
-			if (Settings::hasConflict(setting, v)) valueText = "!" + valueText;
+			int v = editing ? menuEditValue : control->get(control);
+			valueText = control->format != nullptr ? control->format(control, v) : String(v);
+			if (control->isConflict != nullptr && control->isConflict(control, v)) valueText = "!" + valueText;
 			if (editing) valueText = "<" + valueText + ">";
 			valueX = canvas.width() - 5 /*SCROLLBAR_WIDTH*/ - MENU_CHECKBOX_SCROLLBAR_GAP - canvas.textWidth(valueText.c_str());
 			// Keep the label clear of the value.
@@ -97,12 +104,12 @@ void drawMenu(MENU menu[], int size) {
 			canvas.print(valueText.c_str());
 		}
 
-		// Draw toggle checkbox for settings items
+		// Draw toggle checkbox for TOGGLE controls
 		if (isToggle) {
 			int cbX = canvas.width() - 5 /*SCROLLBAR_WIDTH*/ - MENU_CHECKBOX_SCROLLBAR_GAP - MENU_CHECKBOX_SIZE;
 			int cbY = y + (lineHeight - MENU_CHECKBOX_SIZE) / 2;
 			int cbColor = selected ? BGCOLOR : FGCOLOR;
-			bool isChecked = (Settings::get(setting) != 0);
+			bool isChecked = (control->get(control) != 0);
 			canvas.drawRect(cbX, cbY, MENU_CHECKBOX_SIZE, MENU_CHECKBOX_SIZE, cbColor);
 			if (isChecked) {
 				canvas.fillRect(cbX + 2, cbY + 2, MENU_CHECKBOX_SIZE - 4, MENU_CHECKBOX_SIZE - 4, cbColor);
@@ -114,22 +121,26 @@ void drawMenu(MENU menu[], int size) {
 	canvas.pushSprite(0, getStatusBarOffset());
 }
 
-// Input while a setting is being edited. Keyboard: left/right (or up/down) change the
+// Input while a control is being edited. Keyboard: left/right (or up/down) change the
 // value, Enter confirms, ESC cancels. Buttons: B / PWR change it, A confirms.
 static void menuEditLoop(MENU menu[], int size) {
-	const Setting* s = menuItemSetting(menu[cursor]);
+	const MenuControl* c = menuEditControl;
+	if (c == nullptr) {
+		menuEditing = false;
+		return;
+	}
 
 	if (isKbEscPressed()) {
-		if (s->live) Settings::set(s, menuEditOriginal, false);
+		if (c->live && c->preview != nullptr) c->preview(c, menuEditOriginal);
 		menuEditing = false;
+		menuEditControl = nullptr;
 		drawMenu(menu, size);
 		return;
 	}
 	if (isBtnAWasPressed() || isKbEnterPressed()) {
-		// Live settings were already applied step by step: only persist.
-		if (s->live) Settings::commit(s);
-		else Settings::set(s, menuEditValue);
+		c->commit(c, menuEditValue);
 		menuEditing = false;
+		menuEditControl = nullptr;
 		drawMenu(menu, size);
 		return;
 	}
@@ -137,8 +148,8 @@ static void menuEditLoop(MENU menu[], int size) {
 	if (isBtnBWasPressed() || isKbRightPressed() || isKbDownPressed() || isWebControlDownWasPressed()) dir = 1;
 	if (isBtnPWRWasPressed() || isKbLeftPressed() || isKbUpPressed() || isWebControlUpWasPressed()) dir = -1;
 	if (dir != 0) {
-		menuEditValue = Settings::step(s, menuEditValue, dir);
-		if (s->live) Settings::set(s, menuEditValue, false);
+		menuEditValue = c->next(c, menuEditValue, dir);
+		if (c->live && c->preview != nullptr) c->preview(c, menuEditValue);
 		drawMenu(menu, size);
 	}
 	if (isWebDataRequested()) {
@@ -147,7 +158,7 @@ static void menuEditLoop(MENU menu[], int size) {
 }
 
 void menuLoop(MENU menu[], int size) {
-	// A setting is being edited: the menu navigation below is suspended.
+	// A control is being edited: the menu navigation below is suspended.
 	if (menuEditing) {
 		menuEditLoop(menu, size);
 		return;
@@ -163,22 +174,21 @@ void menuLoop(MENU menu[], int size) {
 		drawMenu(menu, size);
 	}
 	if (isBtnAWasPressed() || isKbEnterPressed()) {
-		const Setting* setting = menuItemSetting(menu[cursor]);
-		if (setting != nullptr && setting->type == SettingType::TOGGLE) {
-			Settings::set(setting, Settings::step(setting, Settings::get(setting), 1));
+		const MenuControl* control = menu[cursor].control;
+		if (control != nullptr && control->type == MenuControlType::TOGGLE) {
+			int v = control->next(control, control->get(control), 1);
+			control->commit(control, v);
 			drawMenu(menu, size);
 			return;
-		} else if (setting != nullptr) {
-			// pin/range setting: start inline editing
+		} else if (control != nullptr) {
+			// RANGE / LIST: start inline editing
 			menuEditing = true;
-			menuEditValue = menuEditOriginal = Settings::get(setting);
+			menuEditControl = control;
+			menuEditValue = menuEditOriginal = control->get(control);
 			drawMenu(menu, size);
-			return;
-		} else if (menu[cursor].settingKey != nullptr) {
-			// key not in the registry (e.g. a feature compiled out): nothing to change
 			return;
 		} else {
-			// toggle process (default behavior)
+			// plain item (default behavior)
 			changeProcess(menu[cursor].command);
 			return;
 		}

@@ -44,6 +44,10 @@ const Locale LANG_ID = {
     .MENU_BT_SHUTTER              = "rana",
     .MENU_BT_BAD_BLE              = "bad BLE",
     .MENU_BT_SNIFFER              = "sniffer BLE",
+	.MENU_BT_LED                 = "LED BLE",
+	.MENU_BT_LED_POWER           = "daya",
+	.MENU_BT_LED_EFFECT          = "efek",
+	.MENU_BT_LED_SPEED           = "kecepatan",
 
     // Files menu
     .MENU_FILES                   = "berkas",

@@ -3,9 +3,9 @@
 void settingsStatusBarMenuLoop() {
 	MENU settingsStatusBarMenu[] = {
 		{PID::SETTINGS,    L->MENU_BACK, Icons::back},
-		{PID::PLACEHOLDER, L->MENU_SETTINGS_STATUS_BAR, nullptr, "statusBar"},
-		{PID::PLACEHOLDER, L->MENU_SETTINGS_STATUS_BAR_PID, nullptr, "statusBarPid"},
-		{PID::PLACEHOLDER, "seconds", Icons::clock, "sbSeconds"},
+		{PID::PLACEHOLDER, L->MENU_SETTINGS_STATUS_BAR, nullptr, Settings::control("statusBar")},
+		{PID::PLACEHOLDER, L->MENU_SETTINGS_STATUS_BAR_PID, nullptr, Settings::control("statusBarPid")},
+		{PID::PLACEHOLDER, "seconds", Icons::clock, Settings::control("sbSeconds")},
 	};
 	int settingsStatusBarMenuSize = sizeof(settingsStatusBarMenu) / sizeof(MENU);
 
