@@ -102,6 +102,7 @@ const Locale LANG_UK = {
 	.MENU_RF_SPECTRUM            = "аналізатор спектра",
 	.MENU_RF_RAW_SNIFFER         = "raw сніфер",
 	.MENU_RF_CONFIG_PINS         = "налаштувати піни",
+	.MENU_NRF_JAMMER             = "глушилка",
 
 	// Settings menu
 	.MENU_SETTINGS               = "налаштування",

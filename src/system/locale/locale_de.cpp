@@ -102,6 +102,7 @@ const Locale LANG_DE = {
 	.MENU_RF_SPECTRUM            = "Spektrumanalysator",
 	.MENU_RF_RAW_SNIFFER         = "Raw-Sniffer",
 	.MENU_RF_CONFIG_PINS         = "Pins konfigurieren",
+	.MENU_NRF_JAMMER             = "Störsender",
 
 	// Settings menu
 	.MENU_SETTINGS               = "einstellungen",

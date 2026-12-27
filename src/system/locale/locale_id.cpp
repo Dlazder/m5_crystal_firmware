@@ -102,6 +102,7 @@ const Locale LANG_ID = {
     .MENU_RF_SPECTRUM             = "penganalisis spektrum",
     .MENU_RF_RAW_SNIFFER          = "sniffer mentah",
     .MENU_RF_CONFIG_PINS          = "atur pin",
+    .MENU_NRF_JAMMER              = "jammer",
 
     // Settings menu
     .MENU_SETTINGS                = "pengaturan",

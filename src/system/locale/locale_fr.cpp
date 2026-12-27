@@ -102,6 +102,7 @@ const Locale LANG_FR = {
 	.MENU_RF_SPECTRUM            = "analyseur de spectre",
 	.MENU_RF_RAW_SNIFFER         = "sniffer brut",
 	.MENU_RF_CONFIG_PINS         = "configurer les broches",
+	.MENU_NRF_JAMMER             = "brouilleur",
 
 	// Settings menu
 	.MENU_SETTINGS               = "paramètres",

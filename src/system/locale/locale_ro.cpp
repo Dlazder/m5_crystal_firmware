@@ -102,6 +102,7 @@ const Locale LANG_RO = {
 	.MENU_RF_SPECTRUM            = "analizor de spectru",
 	.MENU_RF_RAW_SNIFFER         = "sniffer brut",
 	.MENU_RF_CONFIG_PINS         = "configurează pinii",
+	.MENU_NRF_JAMMER             = "bruior",
 
 	// Settings menu
 	.MENU_SETTINGS               = "setări",

@@ -102,6 +102,7 @@ struct Locale {
 	const char* MENU_RF_SPECTRUM;
 	const char* MENU_RF_RAW_SNIFFER;
 	const char* MENU_RF_CONFIG_PINS;
+	const char* MENU_NRF_JAMMER;
 
 	// Settings menu
 	const char* MENU_SETTINGS;

@@ -102,6 +102,7 @@ const Locale LANG_IT = {
     .MENU_RF_SPECTRUM             = "analizzatore di spettro",
     .MENU_RF_RAW_SNIFFER          = "sniffer raw",
     .MENU_RF_CONFIG_PINS          = "configura pin",
+    .MENU_NRF_JAMMER              = "disturbatore",
 
     // Settings menu
     .MENU_SETTINGS                = "impostazioni",

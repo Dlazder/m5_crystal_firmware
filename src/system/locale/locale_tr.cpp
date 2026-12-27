@@ -102,6 +102,7 @@ const Locale LANG_TR = {
 	.MENU_RF_SPECTRUM            = "spektrum analizörü",
 	.MENU_RF_RAW_SNIFFER         = "ham sniffer",
 	.MENU_RF_CONFIG_PINS         = "pinleri yapılandır",
+	.MENU_NRF_JAMMER             = "bozucu",
 
 	// Settings menu
 	.MENU_SETTINGS               = "ayarlar",

@@ -89,6 +89,7 @@
     X(NRF_SPECTRUM,     481, nrfSpectrumAnalyzerLoop) \
     X(NRF_CONFIG_PINS,  482, nrfConfigurePinsMenuLoop) \
     X(NRF_CONFIG_RESET, 483, nrfConfigureResetLoop) \
+    X(NRF_JAMMER,       484, nrfJammerLoop) \
     \
     /* Files (500-599) */ \
     X(FILES_MENU,         500, filesMenuLoop) \

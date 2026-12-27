@@ -102,6 +102,7 @@ const Locale LANG_PL = {
 	.MENU_RF_SPECTRUM            = "analizator widma",
 	.MENU_RF_RAW_SNIFFER         = "sniffer raw",
 	.MENU_RF_CONFIG_PINS         = "konfiguruj piny",
+	.MENU_NRF_JAMMER             = "zagłuszacz",
 
 	// Settings menu
 	.MENU_SETTINGS               = "ustawienia",

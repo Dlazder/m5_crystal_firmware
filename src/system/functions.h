@@ -122,6 +122,7 @@
 #include "../functions/nrf/nrfMenuLoop.h"
 #include "../functions/nrf/nrfRadioUtils.h"
 #include "../functions/nrf/nrfSpectrumAnalyzerLoop.h"
+#include "../functions/nrf/nrfJammerLoop.h"
 #include "../functions/nrf/nrfConfigurePinsMenuLoop.h"
 #include "../functions/nrf/nrfConfigureResetLoop.h"
 
