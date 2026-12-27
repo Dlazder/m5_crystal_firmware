@@ -47,6 +47,10 @@
     X(LAN_SCANNER_PORT_SCAN, 227, lanScannerPortScanLoop) \
     X(LAN_SCANNER_DEAUTH,   228, lanScannerDeauthLoop) \
     X(WIFI_DEAUTH_DETECTOR, 229, wifiDeauthDetectorLoop) \
+    X(WIFI_BEACON_SPAM,          230, wifiBeaconSpamMenuLoop) \
+    X(WIFI_BEACON_SPAM_RANDOM,   231, wifiBeaconSpamRandomLoop) \
+    X(WIFI_BEACON_SPAM_RICKROLL, 232, wifiBeaconSpamRickrollLoop) \
+    X(WIFI_BEACON_SPAM_DICTIONARY, 233, wifiBeaconSpamDictionaryLoop) \
     \
     /* Bluetooth (300-399) */ \
     X(BLUETOOTH,    300, bluetoothMenuLoop) \

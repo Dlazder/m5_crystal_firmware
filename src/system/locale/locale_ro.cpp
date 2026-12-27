@@ -33,6 +33,11 @@ const Locale LANG_RO = {
 	.MENU_LAN_PORT_SCAN  = "scanează port",
 	.MENU_SETTINGS_WIFI_SSID     = "Wi-Fi SSID",
 
+	.MENU_WIFI_BEACON_SPAM          = "beacon spam",
+	.MENU_WIFI_BEACON_SPAM_RANDOM   = "beacon spam aleatoriu",
+	.MENU_WIFI_BEACON_SPAM_RICKROLL = "beacon spam rickroll",
+	.MENU_WIFI_BEACON_SPAM_DICTIONARY = "beacon spam dicționar",
+
 	// Bluetooth menu
 	.MENU_BT                     = "Bluetooth",
 	.MENU_BT_INFO                = "info",

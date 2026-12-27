@@ -33,6 +33,11 @@ struct Locale {
 	const char* MENU_LAN_PORT_SCAN;
 	const char* MENU_SETTINGS_WIFI_SSID;
 
+	const char* MENU_WIFI_BEACON_SPAM;
+	const char* MENU_WIFI_BEACON_SPAM_RANDOM;
+	const char* MENU_WIFI_BEACON_SPAM_RICKROLL;
+	const char* MENU_WIFI_BEACON_SPAM_DICTIONARY;
+
 	// Bluetooth menu
 	const char* MENU_BT;
 	const char* MENU_BT_INFO;

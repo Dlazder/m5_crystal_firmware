@@ -48,6 +48,11 @@
 #include "../functions/wifi/wifiChannelAnalyzerLoop.h"
 #include "../functions/wifi/wifiCsiRadarLoop.h"
 #include "../functions/wifi/wifiDeauthDetectorLoop.h"
+#include "../functions/wifi/beacon/wifiBeaconSpamUtils.h"
+#include "../functions/wifi/beacon/wifiBeaconSpamMenuLoop.h"
+#include "../functions/wifi/beacon/wifiBeaconSpamRandomLoop.h"
+#include "../functions/wifi/beacon/wifiBeaconSpamRickrollLoop.h"
+#include "../functions/wifi/beacon/wifiBeaconSpamDictionaryLoop.h"
 #include "../functions/wifi/lfsWebUILoop.h"
 
 

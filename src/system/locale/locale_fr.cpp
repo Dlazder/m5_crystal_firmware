@@ -33,6 +33,11 @@ const Locale LANG_FR = {
 	.MENU_LAN_PORT_SCAN  = "scanner port",
 	.MENU_SETTINGS_WIFI_SSID     = "SSID Wi-Fi",
 
+	.MENU_WIFI_BEACON_SPAM          = "spam de balises",
+	.MENU_WIFI_BEACON_SPAM_RANDOM   = "spam de balises aléatoire",
+	.MENU_WIFI_BEACON_SPAM_RICKROLL = "rickroll spam",
+	.MENU_WIFI_BEACON_SPAM_DICTIONARY = "spam de balises dictionnaire",
+
 	// Bluetooth menu
 	.MENU_BT                     = "Bluetooth",
 	.MENU_BT_INFO                = "infos",

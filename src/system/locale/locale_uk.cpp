@@ -33,6 +33,11 @@ const Locale LANG_UK = {
 	.MENU_LAN_PORT_SCAN  = "сканувати порт",
 	.MENU_SETTINGS_WIFI_SSID      = "Wi-Fi SSID",
 
+	.MENU_WIFI_BEACON_SPAM          = "спам beacon",
+	.MENU_WIFI_BEACON_SPAM_RANDOM   = "випадковий спам beacon",
+	.MENU_WIFI_BEACON_SPAM_RICKROLL = "рикрол спам",
+	.MENU_WIFI_BEACON_SPAM_DICTIONARY = "спам beacon зі словника",
+
 	// Bluetooth menu
 	.MENU_BT                     = "Bluetooth",
 	.MENU_BT_INFO                = "інфо",

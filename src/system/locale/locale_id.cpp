@@ -33,6 +33,11 @@ const Locale LANG_ID = {
     .MENU_LAN_PORT_SCAN  = "pindai port",
     .MENU_SETTINGS_WIFI_SSID      = "Wi-Fi SSID",
 
+    .MENU_WIFI_BEACON_SPAM          = "beacon spam",
+    .MENU_WIFI_BEACON_SPAM_RANDOM   = "beacon spam acak",
+    .MENU_WIFI_BEACON_SPAM_RICKROLL = "beacon spam rickroll",
+    .MENU_WIFI_BEACON_SPAM_DICTIONARY = "beacon spam kamus",
+
     // Bluetooth menu
     .MENU_BT                      = "Bluetooth",
     .MENU_BT_INFO                 = "info",
