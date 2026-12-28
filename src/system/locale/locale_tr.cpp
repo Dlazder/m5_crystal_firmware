@@ -53,6 +53,11 @@ const Locale LANG_TR = {
 	.MENU_BT_LED_POWER           = "güç",
 	.MENU_BT_LED_EFFECT          = "efekt",
 	.MENU_BT_LED_SPEED           = "hız",
+	.MENU_BT_BEACON_SPAM            = "BLE beacon spam",
+	.MENU_BT_BEACON_SPAM_RANDOM     = "rastgele beacon spam",
+	.MENU_BT_BEACON_SPAM_RICKROLL   = "rickroll beacon spam",
+	.MENU_BT_BEACON_SPAM_DICTIONARY = "sözlük beacon spam",
+	.MENU_BT_BEACON_SPAM_CUSTOM     = "özel beacon spam",
 
 	// Files menu
 	.MENU_FILES                  = "dosyalar",

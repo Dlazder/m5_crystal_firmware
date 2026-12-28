@@ -91,6 +91,12 @@
 #include "../functions/bluetooth/led/bluetoothLedScanLoop.h"
 #include "../functions/bluetooth/led/bluetoothLedColorLoop.h"
 #include "../functions/bluetooth/led/selectedBluetoothLedLoop.h"
+#include "../functions/bluetooth/beacon/bleSpamUtils.h"
+#include "../functions/bluetooth/beacon/bleSpamMenuLoop.h"
+#include "../functions/bluetooth/beacon/bleSpamRandomLoop.h"
+#include "../functions/bluetooth/beacon/bleSpamRickrollLoop.h"
+#include "../functions/bluetooth/beacon/bleSpamDictionaryLoop.h"
+#include "../functions/bluetooth/beacon/bleSpamCustomLoop.h"
 
 
 // NFC functions

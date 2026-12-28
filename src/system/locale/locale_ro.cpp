@@ -53,6 +53,11 @@ const Locale LANG_RO = {
 	.MENU_BT_LED_POWER           = "alimentare",
 	.MENU_BT_LED_EFFECT          = "efect",
 	.MENU_BT_LED_SPEED           = "viteză",
+	.MENU_BT_BEACON_SPAM            = "beacon spam BLE",
+	.MENU_BT_BEACON_SPAM_RANDOM     = "beacon spam aleatoriu",
+	.MENU_BT_BEACON_SPAM_RICKROLL   = "beacon spam rickroll",
+	.MENU_BT_BEACON_SPAM_DICTIONARY = "beacon spam dicționar",
+	.MENU_BT_BEACON_SPAM_CUSTOM     = "beacon spam personalizat",
 
 	// Files menu
 	.MENU_FILES                  = "fișiere",

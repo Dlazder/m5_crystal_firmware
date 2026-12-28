@@ -53,6 +53,11 @@ const Locale LANG_UK = {
 	.MENU_BT_LED_POWER           = "живлення",
 	.MENU_BT_LED_EFFECT          = "ефект",
 	.MENU_BT_LED_SPEED           = "швидкість",
+	.MENU_BT_BEACON_SPAM            = "BLE спам beacon",
+	.MENU_BT_BEACON_SPAM_RANDOM     = "випадковий спам beacon",
+	.MENU_BT_BEACON_SPAM_RICKROLL   = "рикрол спам",
+	.MENU_BT_BEACON_SPAM_DICTIONARY = "спам beacon зі словника",
+	.MENU_BT_BEACON_SPAM_CUSTOM     = "власний спам beacon",
 
 	// Files menu
 	.MENU_FILES                  = "файли",

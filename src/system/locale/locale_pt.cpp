@@ -53,6 +53,11 @@ const Locale LANG_PT = {
 	.MENU_BT_LED_POWER           = "energia",
 	.MENU_BT_LED_EFFECT          = "efeito",
 	.MENU_BT_LED_SPEED           = "velocidade",
+	.MENU_BT_BEACON_SPAM            = "beacon spam BLE",
+	.MENU_BT_BEACON_SPAM_RANDOM     = "beacon spam aleatório",
+	.MENU_BT_BEACON_SPAM_RICKROLL   = "beacon spam rickroll",
+	.MENU_BT_BEACON_SPAM_DICTIONARY = "beacon spam dicionário",
+	.MENU_BT_BEACON_SPAM_CUSTOM     = "beacon spam personalizado",
 
 	// Files menu
 	.MENU_FILES                  = "arquivos",

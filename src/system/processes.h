@@ -68,6 +68,11 @@
     X(BT_LED_SCAN,      312, bluetoothLedScanLoop) \
     X(BT_LED_SELECTED,  313, selectedBluetoothLedLoop) \
     X(BT_LED_COLOR,     314, bluetoothLedColorLoop) \
+    X(BT_BEACON_SPAM,          315, bluetoothBeaconSpamMenuLoop) \
+    X(BT_BEACON_SPAM_RANDOM,   316, bluetoothBeaconSpamRandomLoop) \
+    X(BT_BEACON_SPAM_RICKROLL, 317, bluetoothBeaconSpamRickrollLoop) \
+    X(BT_BEACON_SPAM_DICTIONARY, 318, bluetoothBeaconSpamDictionaryLoop) \
+    X(BT_BEACON_SPAM_CUSTOM,   319, bluetoothBeaconSpamCustomLoop) \
     \
     /* NFC (400-449) */ \
     X(NFC,               400, nfcMenuLoop) \

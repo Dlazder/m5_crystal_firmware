@@ -54,6 +54,12 @@ struct Locale {
 	const char* MENU_BT_LED_EFFECT;
 	const char* MENU_BT_LED_SPEED;
 
+	const char* MENU_BT_BEACON_SPAM;
+	const char* MENU_BT_BEACON_SPAM_RANDOM;
+	const char* MENU_BT_BEACON_SPAM_RICKROLL;
+	const char* MENU_BT_BEACON_SPAM_DICTIONARY;
+	const char* MENU_BT_BEACON_SPAM_CUSTOM;
+
 	// Files menu
 	const char* MENU_FILES;
 	const char* MENU_FILES_SDCARD;

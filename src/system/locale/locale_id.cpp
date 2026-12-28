@@ -53,6 +53,11 @@ const Locale LANG_ID = {
 	.MENU_BT_LED_POWER           = "daya",
 	.MENU_BT_LED_EFFECT          = "efek",
 	.MENU_BT_LED_SPEED           = "kecepatan",
+	.MENU_BT_BEACON_SPAM            = "beacon spam BLE",
+	.MENU_BT_BEACON_SPAM_RANDOM     = "beacon spam acak",
+	.MENU_BT_BEACON_SPAM_RICKROLL   = "beacon spam rickroll",
+	.MENU_BT_BEACON_SPAM_DICTIONARY = "beacon spam kamus",
+	.MENU_BT_BEACON_SPAM_CUSTOM     = "beacon spam kustom",
 
     // Files menu
     .MENU_FILES                   = "berkas",
