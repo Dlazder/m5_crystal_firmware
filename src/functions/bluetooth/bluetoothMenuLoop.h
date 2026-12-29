@@ -14,8 +14,8 @@ void bluetoothMenuLoop() {
 		{PID::BT_PRESENTER, L->MENU_BT_PRESENTER},
 		{PID::BT_SHUTTER,   L->MENU_BT_SHUTTER, Icons::camera},
 		{PID::BT_LED_SCAN,  L->MENU_BT_LED, Icons::bulb},
-		{PID::BT_SNIFFER,   L->MENU_BT_SNIFFER},
-		{PID::BT_BEACON_SPAM, L->MENU_BT_BEACON_SPAM, Icons::bluetooth},
+		{PID::BT_SNIFFER,   L->MENU_BT_SNIFFER, Icons::find},
+		{PID::BT_BEACON_SPAM, L->MENU_BT_BEACON_SPAM, Icons::bluetooth_spam},
 	};
 	int bluetoothMenuSize = sizeof(bluetoothMenu) / sizeof(MENU);
 
