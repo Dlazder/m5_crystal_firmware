@@ -33,6 +33,11 @@ const Locale LANG_TR = {
 	.MENU_LAN_PORT_SCAN  = "port tara",
 	.MENU_SETTINGS_WIFI_SSID     = "Wi-Fi SSID",
 
+	.MENU_WIFI_BEACON_SPAM          = "beacon spam",
+	.MENU_WIFI_BEACON_SPAM_RANDOM   = "rastgele beacon spam",
+	.MENU_WIFI_BEACON_SPAM_RICKROLL = "rickroll beacon spam",
+	.MENU_WIFI_BEACON_SPAM_DICTIONARY = "sözlük beacon spam",
+
 	// Bluetooth menu
 	.MENU_BT                     = "Bluetooth",
 	.MENU_BT_INFO                = "bilgi",
@@ -48,6 +53,11 @@ const Locale LANG_TR = {
 	.MENU_BT_LED_POWER           = "güç",
 	.MENU_BT_LED_EFFECT          = "efekt",
 	.MENU_BT_LED_SPEED           = "hız",
+	.MENU_BT_BEACON_SPAM            = "BLE beacon spam",
+	.MENU_BT_BEACON_SPAM_RANDOM     = "rastgele beacon spam",
+	.MENU_BT_BEACON_SPAM_RICKROLL   = "rickroll beacon spam",
+	.MENU_BT_BEACON_SPAM_DICTIONARY = "sözlük beacon spam",
+	.MENU_BT_BEACON_SPAM_CUSTOM     = "özel beacon spam",
 
 	// Files menu
 	.MENU_FILES                  = "dosyalar",
@@ -102,6 +112,7 @@ const Locale LANG_TR = {
 	.MENU_RF_SPECTRUM            = "spektrum analizörü",
 	.MENU_RF_RAW_SNIFFER         = "ham sniffer",
 	.MENU_RF_CONFIG_PINS         = "pinleri yapılandır",
+	.MENU_NRF_JAMMER             = "bozucu",
 
 	// Settings menu
 	.MENU_SETTINGS               = "ayarlar",

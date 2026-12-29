@@ -81,6 +81,18 @@ void deauthSendFrame(const uint8_t* bssid, int chan);
 // The client must be associated with `bssid` on `chan`.
 void deauthSendFrameToClient(const uint8_t* bssid, const uint8_t* client, int chan);
 
+// Beacon spam
+
+// Generate a random, locally-administered unicast MAC address into `mac`.
+void beaconRandomMac(uint8_t* mac);
+
+// Send a single 802.11 beacon frame advertising `ssid` from the spoofed
+// `bssid`. `channel` is written into the frame's DS Parameter IE only; the
+// radio channel is set once by the caller via esp_wifi_set_channel. Requires
+// the AP interface to be up (WiFi.mode(WIFI_AP) / softAP), as with the deauth
+// primitives.
+void beaconSendFrame(const char* ssid, const uint8_t* bssid, int channel);
+
 // Handshake session tracker
 
 // Feed one captured EAPOL-Key data frame; returns true when a full M1->M2->M3->M4

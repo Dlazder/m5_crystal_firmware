@@ -48,6 +48,11 @@
 #include "../functions/wifi/wifiChannelAnalyzerLoop.h"
 #include "../functions/wifi/wifiCsiRadarLoop.h"
 #include "../functions/wifi/wifiDeauthDetectorLoop.h"
+#include "../functions/wifi/beacon/wifiBeaconSpamUtils.h"
+#include "../functions/wifi/beacon/wifiBeaconSpamMenuLoop.h"
+#include "../functions/wifi/beacon/wifiBeaconSpamRandomLoop.h"
+#include "../functions/wifi/beacon/wifiBeaconSpamRickrollLoop.h"
+#include "../functions/wifi/beacon/wifiBeaconSpamDictionaryLoop.h"
 #include "../functions/wifi/lfsWebUILoop.h"
 
 
@@ -86,6 +91,12 @@
 #include "../functions/bluetooth/led/bluetoothLedScanLoop.h"
 #include "../functions/bluetooth/led/bluetoothLedColorLoop.h"
 #include "../functions/bluetooth/led/selectedBluetoothLedLoop.h"
+#include "../functions/bluetooth/beacon/bleSpamUtils.h"
+#include "../functions/bluetooth/beacon/bleSpamMenuLoop.h"
+#include "../functions/bluetooth/beacon/bleSpamRandomLoop.h"
+#include "../functions/bluetooth/beacon/bleSpamRickrollLoop.h"
+#include "../functions/bluetooth/beacon/bleSpamDictionaryLoop.h"
+#include "../functions/bluetooth/beacon/bleSpamCustomLoop.h"
 
 
 // NFC functions
@@ -122,6 +133,7 @@
 #include "../functions/nrf/nrfMenuLoop.h"
 #include "../functions/nrf/nrfRadioUtils.h"
 #include "../functions/nrf/nrfSpectrumAnalyzerLoop.h"
+#include "../functions/nrf/nrfJammerLoop.h"
 #include "../functions/nrf/nrfConfigurePinsMenuLoop.h"
 #include "../functions/nrf/nrfConfigureResetLoop.h"
 

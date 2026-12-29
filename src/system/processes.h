@@ -47,6 +47,10 @@
     X(LAN_SCANNER_PORT_SCAN, 227, lanScannerPortScanLoop) \
     X(LAN_SCANNER_DEAUTH,   228, lanScannerDeauthLoop) \
     X(WIFI_DEAUTH_DETECTOR, 229, wifiDeauthDetectorLoop) \
+    X(WIFI_BEACON_SPAM,          230, wifiBeaconSpamMenuLoop) \
+    X(WIFI_BEACON_SPAM_RANDOM,   231, wifiBeaconSpamRandomLoop) \
+    X(WIFI_BEACON_SPAM_RICKROLL, 232, wifiBeaconSpamRickrollLoop) \
+    X(WIFI_BEACON_SPAM_DICTIONARY, 233, wifiBeaconSpamDictionaryLoop) \
     \
     /* Bluetooth (300-399) */ \
     X(BLUETOOTH,    300, bluetoothMenuLoop) \
@@ -64,6 +68,11 @@
     X(BT_LED_SCAN,      312, bluetoothLedScanLoop) \
     X(BT_LED_SELECTED,  313, selectedBluetoothLedLoop) \
     X(BT_LED_COLOR,     314, bluetoothLedColorLoop) \
+    X(BT_BEACON_SPAM,          315, bluetoothBeaconSpamMenuLoop) \
+    X(BT_BEACON_SPAM_RANDOM,   316, bluetoothBeaconSpamRandomLoop) \
+    X(BT_BEACON_SPAM_RICKROLL, 317, bluetoothBeaconSpamRickrollLoop) \
+    X(BT_BEACON_SPAM_DICTIONARY, 318, bluetoothBeaconSpamDictionaryLoop) \
+    X(BT_BEACON_SPAM_CUSTOM,   319, bluetoothBeaconSpamCustomLoop) \
     \
     /* NFC (400-449) */ \
     X(NFC,               400, nfcMenuLoop) \
@@ -89,6 +98,7 @@
     X(NRF_SPECTRUM,     481, nrfSpectrumAnalyzerLoop) \
     X(NRF_CONFIG_PINS,  482, nrfConfigurePinsMenuLoop) \
     X(NRF_CONFIG_RESET, 483, nrfConfigureResetLoop) \
+    X(NRF_JAMMER,       484, nrfJammerLoop) \
     \
     /* Files (500-599) */ \
     X(FILES_MENU,         500, filesMenuLoop) \

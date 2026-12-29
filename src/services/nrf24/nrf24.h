@@ -27,4 +27,20 @@ bool isConnected();
 // stronger than about -64 dBm was seen (the chip's RPD threshold).
 bool carrierOnChannel(uint8_t channel);
 
+// --- Continuous carrier (jammer) -------------------------------------------
+// Mirrors the well-known RF24 startConstCarrier() sequence: the chip is put in
+// TX mode with CONT_WAVE + PLL_LOCK set, a dummy payload is loaded, and CE high
+// makes it transmit a constant unmodulated carrier at full power on `channel`.
+
+/// Switches to constant-wave TX on `channel` (0..125) at maximum power.
+/// The chip must have been begun first.
+void carrierBegin(uint8_t channel);
+
+/// Re-tunes the running carrier to `channel` without interrupting TX.
+void carrierSetChannel(uint8_t channel);
+
+/// Stops the carrier and powers the radio down. Leaves the service begun so
+/// end() still releases the SPI bus cleanly.
+void carrierEnd();
+
 } // namespace NRF24

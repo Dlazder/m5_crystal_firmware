@@ -33,6 +33,11 @@ struct Locale {
 	const char* MENU_LAN_PORT_SCAN;
 	const char* MENU_SETTINGS_WIFI_SSID;
 
+	const char* MENU_WIFI_BEACON_SPAM;
+	const char* MENU_WIFI_BEACON_SPAM_RANDOM;
+	const char* MENU_WIFI_BEACON_SPAM_RICKROLL;
+	const char* MENU_WIFI_BEACON_SPAM_DICTIONARY;
+
 	// Bluetooth menu
 	const char* MENU_BT;
 	const char* MENU_BT_INFO;
@@ -48,6 +53,12 @@ struct Locale {
 	const char* MENU_BT_LED_POWER;
 	const char* MENU_BT_LED_EFFECT;
 	const char* MENU_BT_LED_SPEED;
+
+	const char* MENU_BT_BEACON_SPAM;
+	const char* MENU_BT_BEACON_SPAM_RANDOM;
+	const char* MENU_BT_BEACON_SPAM_RICKROLL;
+	const char* MENU_BT_BEACON_SPAM_DICTIONARY;
+	const char* MENU_BT_BEACON_SPAM_CUSTOM;
 
 	// Files menu
 	const char* MENU_FILES;
@@ -102,6 +113,7 @@ struct Locale {
 	const char* MENU_RF_SPECTRUM;
 	const char* MENU_RF_RAW_SNIFFER;
 	const char* MENU_RF_CONFIG_PINS;
+	const char* MENU_NRF_JAMMER;
 
 	// Settings menu
 	const char* MENU_SETTINGS;

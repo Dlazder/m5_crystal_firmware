@@ -33,6 +33,11 @@ const Locale LANG_EN = {
 	.MENU_LAN_PORT_SCAN  = "scan port",
 	.MENU_SETTINGS_WIFI_SSID      = "Wi-Fi SSID",
 
+	.MENU_WIFI_BEACON_SPAM          = "beacon spam",
+	.MENU_WIFI_BEACON_SPAM_RANDOM   = "random beacon spam",
+	.MENU_WIFI_BEACON_SPAM_RICKROLL = "rickroll beacon spam",
+	.MENU_WIFI_BEACON_SPAM_DICTIONARY = "dictionary beacon spam",
+
 	// Bluetooth menu
 	.MENU_BT                     = "Bluetooth",
 	.MENU_BT_INFO                = "info",
@@ -48,6 +53,11 @@ const Locale LANG_EN = {
 	.MENU_BT_LED_POWER           = "power",
 	.MENU_BT_LED_EFFECT          = "effect",
 	.MENU_BT_LED_SPEED           = "speed",
+	.MENU_BT_BEACON_SPAM            = "BLE beacon spam",
+	.MENU_BT_BEACON_SPAM_RANDOM     = "random beacon spam",
+	.MENU_BT_BEACON_SPAM_RICKROLL   = "rickroll beacon spam",
+	.MENU_BT_BEACON_SPAM_DICTIONARY = "dictionary beacon spam",
+	.MENU_BT_BEACON_SPAM_CUSTOM     = "custom beacon spam",
 
 	// Files menu
 	.MENU_FILES                  = "files",
@@ -102,6 +112,7 @@ const Locale LANG_EN = {
 	.MENU_RF_SPECTRUM            = "spectrum analyzer",
 	.MENU_RF_RAW_SNIFFER         = "raw sniffer",
 	.MENU_RF_CONFIG_PINS         = "configure pins",
+	.MENU_NRF_JAMMER             = "jammer",
 
 	// Settings menu
 	.MENU_SETTINGS               = "settings",

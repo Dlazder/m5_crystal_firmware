@@ -33,6 +33,11 @@ const Locale LANG_ID = {
     .MENU_LAN_PORT_SCAN  = "pindai port",
     .MENU_SETTINGS_WIFI_SSID      = "Wi-Fi SSID",
 
+    .MENU_WIFI_BEACON_SPAM          = "beacon spam",
+    .MENU_WIFI_BEACON_SPAM_RANDOM   = "beacon spam acak",
+    .MENU_WIFI_BEACON_SPAM_RICKROLL = "beacon spam rickroll",
+    .MENU_WIFI_BEACON_SPAM_DICTIONARY = "beacon spam kamus",
+
     // Bluetooth menu
     .MENU_BT                      = "Bluetooth",
     .MENU_BT_INFO                 = "info",
@@ -48,6 +53,11 @@ const Locale LANG_ID = {
 	.MENU_BT_LED_POWER           = "daya",
 	.MENU_BT_LED_EFFECT          = "efek",
 	.MENU_BT_LED_SPEED           = "kecepatan",
+	.MENU_BT_BEACON_SPAM            = "beacon spam BLE",
+	.MENU_BT_BEACON_SPAM_RANDOM     = "beacon spam acak",
+	.MENU_BT_BEACON_SPAM_RICKROLL   = "beacon spam rickroll",
+	.MENU_BT_BEACON_SPAM_DICTIONARY = "beacon spam kamus",
+	.MENU_BT_BEACON_SPAM_CUSTOM     = "beacon spam kustom",
 
     // Files menu
     .MENU_FILES                   = "berkas",
@@ -102,6 +112,7 @@ const Locale LANG_ID = {
     .MENU_RF_SPECTRUM             = "penganalisis spektrum",
     .MENU_RF_RAW_SNIFFER          = "sniffer mentah",
     .MENU_RF_CONFIG_PINS          = "atur pin",
+    .MENU_NRF_JAMMER              = "jammer",
 
     // Settings menu
     .MENU_SETTINGS                = "pengaturan",
